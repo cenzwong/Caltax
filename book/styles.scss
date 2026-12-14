@@ -83,23 +83,21 @@ body:has(.landing)
 }
 .hero {
   display: grid;
-  grid-template-columns: 1.05fr 1fr;
+  grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr);
   gap: 4%;
   align-items: center;
-  padding: 2vw 2.5% 2.5vw;
+  padding: 3.5vw 1% 3.5vw;
   border-bottom: 1px solid var(--line);
 }
 .hero h1 {
-  font-size: clamp(5rem, 7.8vw, 7.6rem);
-  line-height: 1;
+  font-size: clamp(2.5rem, 4.8vw, 4.9rem);
+  line-height: 1.07;
   margin: 0;
   letter-spacing: -0.045em;
 }
-.motto {
-  font-size: clamp(1.6rem, 2.75vw, 2.7rem);
-  font-style: italic;
-  line-height: 1.3;
+.hero em {
   color: var(--accent);
+  font-weight: normal;
 }
 .hero p {
   font-size: clamp(1.1rem, 1.48vw, 1.5rem);
@@ -173,42 +171,6 @@ body:has(.landing)
   font-size: 2.2rem;
   margin: 1.3rem 0;
 }
-.routes {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-}
-.routes > div {
-  position: relative;
-  padding: 0 1.25vw 0 clamp(58px, 6vw, 95px);
-}
-.routes > div + div {
-  border-left: 1px solid var(--line);
-}
-.routes i {
-  position: absolute;
-  left: 9%;
-  font-size: 2rem;
-  top: -0.3em;
-  color: var(--accent);
-}
-.routes h3 {
-  font-size: 1.24rem;
-  margin: 0;
-  font-weight: bold;
-}
-.routes p,
-.routes a,
-footer {
-  font-size: 1rem;
-  line-height: 1.45;
-}
-.routes p {
-  margin: 0.6em 0;
-}
-.routes a {
-  display: block;
-  padding: 0.15em 0;
-}
 .landing footer {
   margin: 3rem 0 1rem;
   border-top: 1px solid var(--line);
@@ -216,16 +178,6 @@ footer {
   text-align: center;
 }
 @media (max-width: 1100px) {
-  .routes {
-    grid-template-columns: 1fr 1fr;
-    gap: 2rem 0;
-  }
-  .routes i {
-    left: 3%;
-  }
-  .routes > div:nth-child(3) {
-    border: none;
-  }
   .hero {
     padding: 4vw 0;
   }
@@ -257,23 +209,6 @@ footer {
     padding-inline: 3%;
   }
 }
-@media (max-width: 560px) {
-  .routes {
-    grid-template-columns: 1fr;
-  }
-  .routes > div + div {
-    border: none;
-  }
-  .routes > div {
-    padding-left: 65px;
-  }
-  .hero h1 {
-    font-size: 4.5rem;
-  }
-  .actions a {
-    font-size: 0.94rem;
-  }
-}
 #lab {
   overflow-wrap: anywhere;
 }
@@ -284,8 +219,7 @@ footer {
   max-width: 100%;
   gap: 0.3em;
 }
-#lab :is(input, select, button),
-.triangle span {
+#lab :is(input, select, button) {
   color: var(--ink);
   background: var(--bs-body-bg);
   border: 1px solid var(--line);
@@ -297,8 +231,7 @@ footer {
 #lab input {
   accent-color: var(--accent);
 }
-#lab button,
-.triangle span {
+#lab button {
   margin: 2px;
   min-width: 2.3em;
   display: inline-block;
@@ -369,7 +302,7 @@ body.quarto-dark .navbar {
   background-image: none;
   color: var(--ink);
   width: 1.15em;
-  height: .85em;
+  height: 0.85em;
   border-block: 2px solid currentColor;
   display: inline-grid;
   align-items: center;
@@ -378,17 +311,282 @@ body.quarto-dark .navbar {
   content: "";
   border-top: 2px solid currentColor;
 }
-.routes h3 {
-  min-height: 0;
-  padding: 0;
-  line-height: 1.2;
-}
-.routes h3 .anchorjs-link {
-  display: none;
-}
 @media (min-width: 992px) and (max-width: 1170px) {
   .navbar .nav-link {
     margin: 0;
     font-size: 0.92rem;
+  }
+}
+:root {
+  --cv-0: #14213e;
+  --cv-1: #2455bd;
+  --cv-2: #007565;
+  --cv-3: #8537b6;
+}
+body.quarto-dark {
+  --cv-0: #eef3ff;
+  --cv-1: #92bfff;
+  --cv-2: #62e2ca;
+  --cv-3: #d5a1ff;
+}
+.cv-feature {
+  background: radial-gradient(
+      circle at 1px 1px,
+      rgba(73, 137, 150, 0.14) 1px,
+      transparent 0
+    )
+    0 0/18px 18px;
+  border-radius: 22px;
+  padding: 1.2rem 0.65rem;
+}
+caltax-demo,
+caltax-array {
+  display: block;
+  text-align: center;
+  margin: 1.35rem auto;
+  color: var(--ink);
+}
+caltax-demo > img,
+caltax-array > svg,
+.cv-drawing svg,
+.cv-sum svg,
+.triangle svg {
+  display: block;
+  margin: auto;
+  max-width: 100%;
+  height: auto;
+}
+.cv-drawing,
+.triangle,
+.cv-sum {
+  overflow: auto;
+  padding: 0.4rem 0;
+}
+.cv-drawing > svg {
+  max-height: 360px;
+}
+caltax-demo[kind="ice"] .cv-drawing > svg {
+  max-height: 420px;
+}
+caltax-demo:is([kind="allocation"], [kind="ice"]) .cv-drawing > svg,
+caltax-demo > img {
+  background: white;
+  border-radius: 14px;
+}
+.cv-controls,
+.cv-fields,
+.cv-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+}
+.cv-fields {
+  width: 100%;
+  gap: 4%;
+}
+.cv-controls label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55em;
+  font-size: 1.03rem;
+  color: var(--tone, var(--accent));
+  font-weight: bold;
+}
+.cv-fields label {
+  width: 28%;
+}
+.cv-controls input {
+  accent-color: var(--tone, var(--accent));
+  width: 118px;
+  min-width: 0;
+}
+.cv-fields input {
+  flex: 1;
+  max-width: 104px;
+}
+.cv-controls button {
+  background: var(--bs-body-bg);
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  padding: 0.32em 0.95em;
+  border-radius: 7px;
+  font: 600 0.95rem/1.6 system-ui;
+}
+.cv-controls button[aria-pressed="true"],
+.cv-controls button:hover:not(:disabled),
+.cv-controls button[data-action="play"] {
+  color: white;
+  background: #00766f;
+}
+.cv-controls button:disabled {
+  opacity: 0.45;
+}
+.cv-prompt,
+.cv-tools button {
+  font: 500 0.84rem/1.4 system-ui;
+  color: var(--ink);
+}
+.cv-prompt:not(:empty) {
+  margin: 1rem 0 0.25rem;
+}
+.cv-insight {
+  font-weight: bold;
+  max-width: 35em;
+  margin: 0.4rem auto;
+  color: var(--accent);
+}
+.cv-polynomial {
+  font-size: 1.12rem;
+  font-style: italic;
+}
+.cv-tools button {
+  background: none;
+  color: var(--accent);
+  border: none;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  margin-top: 0.7rem;
+}
+.cv-svg [role="button"] {
+  cursor: pointer;
+}
+.cv-svg [role="button"]:is(:hover, :focus-visible) rect {
+  stroke: var(--cv-1);
+  stroke-width: 3px;
+}
+.cv-svg [role="button"] text {
+  pointer-events: none;
+}
+.cv-feature caltax-demo {
+  margin: 0;
+}
+.cv-feature .cv-drawing svg {
+  width: 100%;
+}
+.cv-feature .cv-insight {
+  display: inline-block;
+  padding: 0.22em 1em;
+  border-radius: 8px;
+  background: var(--bs-body-bg);
+  font-size: 1.24rem;
+}
+.cv-paths {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2.3vw;
+  margin: 1.6rem 1% 3.3rem;
+}
+.cv-paths a {
+  color: var(--ink);
+  display: flex;
+  flex-direction: column;
+  font-size: 1.03rem;
+}
+.cv-paths img {
+  background: white;
+  object-fit: contain;
+  width: 100%;
+  height: 145px;
+  border-radius: 10px;
+  padding: 5px;
+}
+.cv-paths strong {
+  font-size: 1.28rem;
+  margin: 1rem 0 0.25rem;
+}
+.cv-paths span {
+  color: var(--accent);
+  margin-top: auto;
+  padding-top: 0.7rem;
+}
+.cv-learn {
+  text-align: center;
+  border-top: 1px solid var(--line);
+  padding-top: 0.75rem;
+}
+.cv-learn a {
+  display: inline-block;
+  margin: 0.6rem 1.3rem;
+}
+.cv-learn i {
+  margin-right: 0.35em;
+}
+@media (max-width: 1000px) {
+  .cv-paths {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem;
+  }
+}
+@media (max-width: 800px) {
+  .cv-feature {
+    margin: 1.6rem auto 0;
+    padding-inline: 0;
+    max-width: 550px;
+  }
+  .hero h1 {
+    font-size: clamp(2.1rem, 9.2vw, 4.5rem);
+  }
+}
+@media (max-width: 560px) {
+  .cv-paths {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+  .cv-fields {
+    gap: 3%;
+  }
+  .cv-fields label {
+    flex-wrap: wrap;
+    gap: 0.25em;
+    width: 30%;
+    font-size: 0.95rem;
+  }
+  .cv-fields input {
+    flex-basis: 100%;
+    order: 3;
+  }
+  .landing h2 {
+    font-size: 1.8rem;
+  }
+  .cv-insight {
+    font-size: 1rem;
+  }
+  .hero .actions a {
+    font-size: 0.94rem;
+  }
+}
+
+caltax-demo[kind="shift"] :is(.cv-sum, .cv-sum svg) {
+  overflow: visible;
+}
+caltax-demo[kind="shift"] .cv-sum:not(:empty)::before {
+  content: "↓";
+  display: block;
+  font-size: 1.4rem;
+}
+.cv-controls button {
+  min-height: 42px;
+}
+.cv-controls input[type="range"] {
+  min-height: 30px;
+}
+.cv-fields label {
+  font-variant-numeric: tabular-nums;
+}
+.cv-insight {
+  text-wrap: balance;
+}
+.cv-drawing:focus-within {
+  outline-offset: 2px;
+}
+@media (max-width: 560px) {
+  .cv-feature .cv-drawing > svg {
+    max-height: 290px;
+  }
+  .hero p {
+    max-width: 23em;
   }
 }

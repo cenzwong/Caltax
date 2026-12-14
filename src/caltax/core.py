@@ -118,3 +118,19 @@ class Caltax:
         return Caltax(self._v * b, self.degree)
 
     __rmul__ = __mul__
+
+    def to_svg(self, path=None, **options):
+        """Return SVG text and optionally write it to a file. Requires Node."""
+        from pathlib import Path
+
+        from .visual import render
+
+        svg = render(self, **options)
+        if path is not None:
+            Path(path).write_text(svg, encoding="utf-8")
+        return svg
+
+    def _repr_svg_(self):
+        from shutil import which
+
+        return self.to_svg() if which("node") else None

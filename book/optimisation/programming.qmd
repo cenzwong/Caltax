@@ -1,5 +1,9 @@
 # Linear and integer programming
 
+{{< caltax-demo columns "Each decision scales a translated pattern" >}}
+
+[Visual guide · Triangle to matrix](../visual-guide/matrices.qmd)
+
 **Goal.** Build a covering problem from @thm-linearisation. Assume the previous chapter and componentwise inequalities.
 
 ## Coefficients as decisions

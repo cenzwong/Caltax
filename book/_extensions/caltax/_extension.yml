@@ -1,0 +1,6 @@
+title: Caltax Visual
+author: Caltax contributors
+version: 0.1.0
+contributes:
+  shortcodes:
+    - shortcode.lua

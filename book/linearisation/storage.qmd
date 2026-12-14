@@ -1,5 +1,9 @@
 # Vector and matrix representation
 
+{{< caltax-demo packing "Read the row and column of a packed entry" >}}
+
+[Visual guide · Growing triangles](../visual-guide/growth.qmd)
+
 **Goal.** Recover a triangle from two different storage layouts. Assume @def-caltax-index.
 
 ## Packing and padding

@@ -1,5 +1,9 @@
 # Polynomial correspondence
 
+{{< caltax-demo basis "A single occupied position represents one monomial" >}}
+
+[Visual guide · Growing triangles](../visual-guide/growth.qmd)
+
 **Goal.** Translate entries into formal monomial coefficients and track the multiplicity hidden in a symmetric tensor. Assume @thm-basis and laws of exponents.
 
 ## One monomial per site

@@ -1,0 +1,41 @@
+# What is a Caltax? {.unnumbered}
+
+A vector puts entries in a line. A matrix arranges them in a rectangle. A Caltax gives each row one more entry than the last. The three brackets mark the sides. Start at the top and read each row left to right.
+
+{{< caltax-demo comparison "A vector, a matrix and a three-sided Caltax" >}}
+
+## Try it
+
+How many entries would a fourth row add?
+
+::: {.callout-tip collapse="true"}
+## Check your answer
+
+Four. The row lengths would be 1, 2, 3 and 4, for ten entries altogether.
+:::
+
+## Caltax without the maths
+
+Start with [two scoops of ice cream](multiplication.qmd), or follow these eight short lessons in order.
+
+1. [What is a Caltax?](index.qmd)
+2. [Growing triangles](growth.qmd)
+3. [Adding triangles](addition.qmd)
+4. [Multiplying triangles](multiplication.qmd)
+5. [Flipping triangles](symmetry.qmd)
+6. [Finding the best answer](optimisation.qmd)
+7. [Combining decisions](decisions.qmd)
+8. [Turning triangles into matrices](matrices.qmd)
+
+## Go deeper
+
+[Read the formal chapter and proof](../foundations/intro.qmd).
+
+::: {.callout-note collapse="true"}
+## Check in Python
+
+```python
+from caltax import Caltax
+assert Caltax.from_rows([[1], [2,3]]).shape == (1,2)
+```
+:::

@@ -1,5 +1,9 @@
 # Linearisation theory
 
+{{< caltax-demo columns "Each column is a shifted copy of the input" >}}
+
+[Visual guide · Triangle to matrix](../visual-guide/matrices.qmd)
+
 **Goal.** Construct a multiplication matrix column by column and compose two such maps. Assume @thm-product and matrix multiplication [@ila].
 
 ## Fix one input

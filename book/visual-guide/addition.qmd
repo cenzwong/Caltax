@@ -1,0 +1,28 @@
+# Adding triangles {.unnumbered}
+
+Two shops count stock in three bins. Add the top counts together, then the two left counts and the two right counts. The highlighted positions show one matching pair. Change one input and predict which total changes.
+
+{{< caltax-demo addition "Add matching positions to get 5 over 7 and 9" >}}
+
+## Try it
+
+Can a change in the top entry affect the bottom row?
+
+::: {.callout-tip collapse="true"}
+## Check your answer
+
+No. Addition only combines entries in the same place. Two three-entry triangles give another three-entry triangle.
+:::
+
+## Go deeper
+
+[Read the formal chapter and proof](../foundations/spaces.qmd).
+
+::: {.callout-note collapse="true"}
+## Check in Python
+
+```python
+from caltax import Caltax
+assert (Caltax([1,2,3],1)+Caltax([4,5,6],1)).to_vector().tolist() == [5,7,9]
+```
+:::

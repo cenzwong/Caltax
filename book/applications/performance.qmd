@@ -1,5 +1,9 @@
 # Computational performance
 
+{{< caltax-demo packing "Only the lower half of the square holds entries" >}}
+
+[Visual guide · Growing triangles](../visual-guide/growth.qmd)
+
 **Goal.** Separate element counts from memory measurements. Assume @thm-element-count and the sparse representation in [@polys].
 
 ## Counting entries

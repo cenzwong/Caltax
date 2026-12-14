@@ -1,5 +1,9 @@
 # Structured computational operators
 
+{{< caltax-demo derivative "Differentiating sends active positions into a smaller triangle" >}}
+
+[Visual guide · Triangle to matrix](../visual-guide/matrices.qmd)
+
 **Goal.** Read a sparse map from its action on a basis. Assume @thm-basis and sparse matrix notation.
 
 ## One column at a time

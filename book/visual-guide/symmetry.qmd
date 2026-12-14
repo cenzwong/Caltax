@@ -1,0 +1,29 @@
+# Flipping triangles {.unnumbered}
+
+Follow the blue 1 as you rotate the triangle. It visits the lower left, then the lower right, then comes home. Reflecting instead swaps the two lower positions. Try mixing both moves.
+
+{{< caltax-demo symmetry "The apex moves to the lower left after one rotation" >}}
+
+## Try it
+
+How many turns undo one turn?
+
+::: {.callout-tip collapse="true"}
+## Check your answer
+
+Two more turns make a full circle. Two reflections in the same line also bring every entry home.
+:::
+
+## Go deeper
+
+[Read the formal chapter and proof](../foundations/symmetry.qmd).
+
+::: {.callout-note collapse="true"}
+## Check in Python
+
+```python
+from caltax import Caltax
+a = Caltax([1,2,3],1)
+assert a.rotate().rotate().rotate() == a
+```
+:::

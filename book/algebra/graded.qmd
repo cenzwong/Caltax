@@ -1,5 +1,9 @@
 # Graded algebra
 
+{{< caltax-demo graded "Separate layers for one, x plus y, and xy" >}}
+
+[Visual guide · Adding triangles](../visual-guide/addition.qmd)
+
 **Goal.** Decide when multiplication closes and which elements have inverses. Assume @thm-product.
 
 ## Keeping the layers

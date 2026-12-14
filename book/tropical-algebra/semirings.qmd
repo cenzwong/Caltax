@@ -1,5 +1,9 @@
 # Tropical Caltax algebra
 
+{{< caltax-demo stages "Compare maximum and minimum rewards at each total" >}}
+
+[Visual guide · Combining decisions](../visual-guide/decisions.qmd)
+
 **Goal.** Change the meaning of a convolution without changing its addresses. Assume the pair rule of @thm-product.
 
 ## Paths instead of products

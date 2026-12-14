@@ -1,5 +1,9 @@
 # Numerical simulation
 
+{{< caltax-demo diffusion "One step spreads mass from the apex along both edges" >}}
+
+[Visual guide · Flipping triangles](../visual-guide/symmetry.qmd)
+
 **Goal.** Derive a stable averaging step on a finite lattice. Assume matrix eigenvectors [@ila].
 
 ## A reflecting boundary

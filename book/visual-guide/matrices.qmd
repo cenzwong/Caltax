@@ -1,0 +1,29 @@
+# Turning triangles into matrices {.unnumbered}
+
+A table can record where each copy lands. Select x, y or z to shift a copy towards the top, bottom left or bottom right. Read the result row by row, including zeros. Each list becomes one column of the table.
+
+{{< caltax-demo columns "A shifted triangle unpacked as one matrix column" >}}
+
+## Try it
+
+Which column contributes nothing at the bottom edge?
+
+::: {.callout-tip collapse="true"}
+## Check your answer
+
+The first column. Its copy sits at the top, one row above the base. Weight the three columns by 1, 2 and 3 and add to recover the square.
+:::
+
+## Go deeper
+
+[Read the formal chapter and proof](../linearisation/operators.qmd).
+
+::: {.callout-note collapse="true"}
+## Check in Python
+
+```python
+from caltax import Caltax
+a = Caltax([1,2,3],1)
+assert (a.multiplication_matrix(1) @ a.to_vector()).tolist() == [1,4,6,4,12,9]
+```
+:::

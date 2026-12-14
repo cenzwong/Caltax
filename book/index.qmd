@@ -18,22 +18,26 @@ An introduction to triangular arrays, polynomial multiplication and allocation p
 <div class="landing">
 <section class="hero">
 <div>
-<h1>Caltax</h1>
-<div class="motto">Beyond vectors and matrices.</div>
-<p>Explore triangular arrays through the mathematics of polynomials, symmetry and optimisation. Caltax brings an open textbook, interactive experiments and a Python library together.</p>
-<div class="actions"><a href="foundations/intro.html"><i class="bi bi-book"></i> Read the textbook</a><a href="playground/"><i class="bi bi-play"></i> Open playground</a></div>
+<h1>Mathematics has<br><em>another shape.</em></h1>
+<p>A Caltax arranges numbers in a triangle. Multiply two triangles and watch overlapping entries add up.</p>
+<div class="actions"><a href="visual-guide/">Start learning <i class="bi bi-arrow-right"></i></a><a href="visual-guide/multiplication.html#shift-scale-and-add"><i class="bi bi-play"></i> See the steps</a></div>
 </div>
-<div class="figurebox"><svg id="lattice" viewBox="0 0 520 355" role="img" aria-label="Triangular lattice of allocations"></svg>
-<div class="stepper"><button aria-label="Decrease degree">−</button><output>Degree 7</output><button aria-label="Increase degree">+</button></div></div>
+<div class="cv-feature"><caltax-demo kind="square"><img src="assets/generated/ones.svg" alt="The square of 1, 1, 1 gives 1, 2, 2, 1, 2, 1"></caltax-demo></div>
 </section>
-<h2>Explore Caltax</h2>
-<div class="routes">
-<div><i class="bi bi-mortarboard"></i><h3>For Students</h3><p>Build intuition with worked examples and proofs.</p><a href="foundations/intro.html">Read the textbook &nbsp;→</a><a href="playground/">Try the playground &nbsp;→</a><a href="exercises/">Exercises and solutions &nbsp;→</a></div>
-<div><i class="bi bi-code-slash"></i><h3>For Developers</h3><p>Work with packed arrays and sparse operators in Python.</p><a href="reference/">API reference &nbsp;→</a><a href="reference/#installation">Installation guide &nbsp;→</a><a href="reference/#examples">Examples &nbsp;→</a></div>
-<div><i class="bi bi-flask"></i><h3>For Researchers</h3><p>Examine proofs, timings and open questions.</p><a href="research/">Research overview &nbsp;→</a><a href="applications/performance.html">Benchmarks &nbsp;→</a><a href="research/#questions">Open problems &nbsp;→</a></div>
-<div><i class="bi bi-people"></i><h3>For Contributors</h3><p>Check a proof or improve the software and book.</p><a href="contribute.html">Contributing guide &nbsp;→</a><a href="contribute.html#setup">Development setup &nbsp;→</a><a href="https://github.com/cenzwong/Caltax/issues/new/choose">Report an issue &nbsp;→</a></div>
+<h2>What can you do with a triangle?</h2>
+<div class="cv-paths">
+<a href="visual-guide/multiplication.html"><img src="assets/generated/ice.svg" alt=""><strong>Count combinations</strong>Why are there 12 ways to order chocolate and strawberry?<span>Visit the ice cream shop →</span></a>
+<a href="visual-guide/symmetry.html"><img src="assets/generated/symmetry.svg" alt=""><strong>Explore symmetry</strong>Where does the top number land after a turn?<span>Rotate a triangle →</span></a>
+<a href="visual-guide/optimisation.html"><img src="assets/generated/allocation.svg" alt=""><strong>Find the best answer</strong>How much can you earn with ten hours and limited supplies?<span>Allocate resources →</span></a>
+<a href="algebra/convolution.html"><img src="assets/generated/square.svg" alt=""><strong>Expand polynomials</strong>Which products meet in the middle of the bottom row?<span>See the proof →</span></a>
 </div>
-<footer>Download the book &nbsp; <a href="Caltax.pdf">English PDF</a> &nbsp; · &nbsp; <a href="assets/Caltax_Algebra_Textbook.pdf">繁體中文 · Original PDF</a></footer>
+<div class="cv-learn"><h2>Choose your starting point</h2>
+<a href="visual-guide/"><i class="bi bi-triangle"></i> Visual guide</a>
+<a href="foundations/intro.html"><i class="bi bi-book"></i> Mathematical textbook</a>
+<a href="reference/"><i class="bi bi-code-slash"></i> Python documentation</a>
+<a href="research/"><i class="bi bi-flask"></i> Open research</a>
+<a href="contribute.html"><i class="bi bi-people"></i> Contribute</a></div>
+<footer><em>Beyond vectors and matrices.</em> &nbsp; · &nbsp; Download the book &nbsp; <a href="Caltax.pdf">English PDF</a> &nbsp; · &nbsp; <a href="assets/Caltax_Algebra_Textbook.pdf">繁體中文 · Original PDF</a></footer>
 </div>
-<script type="module" src="assets/home.mjs"></script>
+<script type="module" src="assets/caltax-components.mjs"></script>
 ```

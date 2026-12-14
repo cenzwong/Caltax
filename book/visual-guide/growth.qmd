@@ -1,0 +1,40 @@
+# Growing triangles {.unnumbered}
+
+Give two tokens to three friends. Each position shows how many tokens each friend gets. The top gives both to the first friend. Every step down moves one token to somebody else. Change the budget and select an address.
+
+{{< caltax-demo growth "Six numbered positions with coordinates" >}}
+
+## Try it
+
+With three tokens, which position gives everybody one?
+
+::: {.callout-tip collapse="true"}
+## Check your answer
+
+Address 4, in the middle of row 2. The three numbers under it are (1, 1, 1). The top row is row zero.
+:::
+
+## A larger lattice
+
+::: {.content-visible when-format="html"}
+```{=html}
+<div class="figurebox"><svg id="lattice" viewBox="0 0 520 355" role="img" aria-label="Triangular lattice of allocations"></svg>
+<div class="stepper"><button aria-label="Decrease degree">−</button><output>Degree 7</output><button aria-label="Increase degree">+</button></div></div>
+<script type="module" src="../assets/home.mjs"></script>
+```
+:::
+
+Seven tokens give eight rows with 36 positions. A row fixes the first friend's share. Each step right transfers one token from the second friend to the third.
+
+## Go deeper
+
+[Read the formal chapter and proof](../foundations/indexing.qmd).
+
+::: {.callout-note collapse="true"}
+## Check in Python
+
+```python
+from caltax import Caltax
+assert Caltax.ones(3).size == 10
+```
+:::

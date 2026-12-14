@@ -1,5 +1,9 @@
 # Simplex-based optimisation
 
+{{< caltax-demo allocation "The ten-unit optimum is at 4, 4, 2" >}}
+
+[Visual guide · Finding the best answer](../visual-guide/optimisation.qmd)
+
 **Goal.** Compare integer and continuous choices and recognise an optimal face. Assume @def-caltax and linear inequalities.
 
 ## Entries as scores

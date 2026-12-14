@@ -1,16 +1,16 @@
 # Introduction to Caltax
 
+{{< caltax-demo comparison "Vector, matrix and triangular brackets" >}}
+
+[Visual guide · What is a Caltax?](../visual-guide/index.qmd)
+
 **Goal.** Turn a fixed budget into an array, count its entries and explain what the geometry records. You need only addition and the idea of a function.
 
 ## A budget of two
 
 Two identical tokens go into three labelled boxes. Putting both into box one takes one decision. Putting one in each of boxes two and three also takes one decision, even though there are two possible orders of placement. We record totals, so exchanging the tokens has no effect.
 
-```text
-             (2,0,0)
-        (1,1,0)   (1,0,1)
-   (0,2,0)   (0,1,1)   (0,0,2)
-```
+{{< caltax-demo growth "Six addresses for two tokens" >}}
 
 The diagram separates **positions** from **values**. If a customer pays 5 per token in box one, 3 in box two and 1 in box three, write $5i+3j+k$ at each position. The bottom row reads $6,4,2$. Changing prices changes the entries while leaving the six choices intact.
 

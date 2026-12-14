@@ -11,13 +11,13 @@ examples = [
 
 
 def test_example_coverage():
-    # One executable example per numbered chapter plus the API guide.
+    # Every formal chapter, visual lesson and API guide has a runnable example.
     expected = {
         str(path)
         for path in Path("book").glob("*/*.qmd")
         if path.parent.name not in {"exercises", "playground"}
     }
-    assert len(expected) >= 21
+    assert len(expected) >= 29
     assert expected <= {example.id for example in examples}
 
 

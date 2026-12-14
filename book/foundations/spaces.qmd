@@ -1,5 +1,9 @@
 # Vector spaces
 
+{{< caltax-demo addition "Add matching positions to obtain 5, 7 and 9" >}}
+
+[Visual guide · Adding triangles](../visual-guide/addition.qmd)
+
 **Goal.** Construct a basis and use it to distinguish an arbitrary array from a linear price model. Assume the field laws and @def-caltax-index.
 
 ## Superposing arrays

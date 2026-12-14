@@ -1,5 +1,9 @@
 # Dynamic programming
 
+{{< caltax-demo stages "Choose the best of the contributing pairs" >}}
+
+[Visual guide · Combining decisions](../visual-guide/decisions.qmd)
+
 **Goal.** Recover stage choices from a table of optimal scores. Assume max-plus convolution and packed indices. See [@dp] for the wider dynamic programming setting.
 
 ## A production schedule

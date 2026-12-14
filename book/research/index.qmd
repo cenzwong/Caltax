@@ -1,5 +1,9 @@
 # Research directions
 
+{{< caltax-demo heat "Darker positions collect more ordered pairs in the square" >}}
+
+[Visual guide · Two scoops and the square](../visual-guide/multiplication.qmd)
+
 **Goal.** Form a falsifiable question about a candidate algorithm. Assume @thm-product. All research below awaits independent review. The [registry](https://github.com/cenzwong/Caltax/blob/main/research/registry.json) separates proof status from review.
 
 ## A reduction to two dimensions

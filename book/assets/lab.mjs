@@ -1,3 +1,4 @@
+import { renderCaltax, rowsOf } from "./caltax-visual.mjs";
 import {
   points,
   degree,
@@ -86,16 +87,14 @@ function cell(p, x, t) {
   );
 }
 function triangle(a, interactive = false) {
-  const rows = [];
-  points(degree(a)).forEach((t, p) => {
-    const r = t[1] + t[2];
-    rows[r] =
-      (rows[r] || "") +
-      (interactive ? cell(p, a[p], t) : "<span>" + a[p] + "</span>");
+  const svg = renderCaltax(rowsOf(a), {
+    theme: "auto",
+    interactive,
+    highlight: interactive ? [selected] : [],
   });
   return (
     '<div class="triangle">' +
-    rows.map((row) => "<div>" + row + "</div>").join("") +
+    svg.replaceAll("data-cell=", "data-p=") +
     "</div>"
   );
 }
@@ -392,21 +391,22 @@ inputs.oninput = () => {
 inputs.onclick = (e) => {
   if (!e.target.hasAttribute("data-op")) return;
   const op = transforms[e.target.dataset.op];
-  order = op ? op.map((i) => order[i]) : [0, 1, 2];
+  order = op ? order.map((i) => op[i]) : [0, 1, 2];
   refresh();
 };
 out.onclick = (e) => {
-  if (!e.target.hasAttribute("data-p")) return;
-  selected = Number(e.target.dataset.p);
-  out
-    .querySelectorAll("[data-p]")
-    .forEach((b) =>
-      b.setAttribute("aria-pressed", Number(b.dataset.p) === selected),
-    );
-  if (lab === 0 || lab === 2 || lab === 5) {
-    const focus = [...out.querySelectorAll("button")].indexOf(e.target);
-    refresh();
-    out.querySelectorAll("button")[focus]?.focus({ preventScroll: true });
+  const el = e.target.closest("[data-p][aria-pressed]");
+  if (!el) return;
+  selected = Number(el.dataset.p);
+  const selector = "[data-p][aria-pressed]";
+  const focus = [...out.querySelectorAll(selector)].indexOf(el);
+  refresh();
+  out.querySelectorAll(selector)[focus]?.focus({ preventScroll: true });
+};
+out.onkeydown = (e) => {
+  if (e.target.matches("g[role=button]") && ["Enter", " "].includes(e.key)) {
+    e.preventDefault();
+    e.target.dispatchEvent(new MouseEvent("click", { bubbles: true }));
   }
 };
 init();

@@ -51,3 +51,11 @@ for p, page in pages.items():
 if errors:
     raise SystemExit(sorted(errors))
 print(len(pages), "pages checked")
+
+# Raw shortcode output must also resolve with scripting disabled.
+for chapter in Path("book").glob("*/*.qmd"):
+    if chapter.parent.name in {"playground", "reference", "exercises"}:
+        continue
+    rendered = root / chapter.relative_to("book").with_suffix(".html")
+    assert "<caltax-demo " in rendered.read_text(), chapter
+    assert any("assets/generated/" in link for link in pages[rendered].links), chapter

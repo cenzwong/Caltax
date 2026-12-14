@@ -1,5 +1,9 @@
 # Coordinates and indexing
 
+{{< caltax-demo growth "Read addresses from the apex down" >}}
+
+[Visual guide · Growing triangles](../visual-guide/growth.qmd)
+
 **Goal.** Locate an entry in constant many arithmetic operations and invert the address without rounding. Assume @def-caltax and elementary inequalities.
 
 ## Three weights, two coordinates

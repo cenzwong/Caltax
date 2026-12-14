@@ -7,3 +7,6 @@ _book/
 dist/
 .playwright-cli/
 book/_pdf/
+
+book/assets/caltax-visual.mjs
+book/assets/generated/

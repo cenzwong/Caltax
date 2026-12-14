@@ -1,5 +1,9 @@
 # Probability distributions
 
+{{< caltax-demo probability "Heatmap of two independent draws with weights 1, 2 and 3" >}}
+
+[Visual guide · Two scoops and the square](../visual-guide/multiplication.qmd)
+
 **Goal.** Compute a count distribution using @thm-product. Assume independent events and the polynomial representation [@polys].
 
 ## Two draws

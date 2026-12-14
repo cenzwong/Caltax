@@ -1,0 +1,43 @@
+# Multiplying triangles {.unnumbered}
+
+Imagine one kind of vanilla, two kinds of chocolate and three kinds of strawberry. Pick one variety for the first scoop, then pick again for the second. Each of the six varieties can go with any of the six, including itself. The triangle groups the 36 ordered choices by flavour. The number under each cone counts the orders for that pair.
+
+{{< caltax-demo ice "Two scoops grouped into six flavour pairs" >}}
+
+## Try it
+
+Why do chocolate and strawberry give 12, while two chocolates give only four?
+
+::: {.callout-tip collapse="true"}
+## Check your answer
+
+There are six ways to choose chocolate first and strawberry second, plus six in reverse. Two chocolates already give all four ordered pairs in one count of two times two. Reversing them would count those pairs twice.
+:::
+
+## Two ways to make a pair
+
+Call vanilla x, chocolate y and strawberry z. Look at xy. There are two ways to choose vanilla then chocolate, and two more with the scoops reversed. That makes four. With just one variety per flavour, the same position would show two.
+
+{{< caltax-demo square "The square of a three-entry triangle" >}}
+
+## Shift, scale and add
+
+Make three copies. Slide the first to the top, the second towards the left and the third towards the right. Multiply each copy by its corner value. Wherever entries meet, add them. The dots are empty positions.
+
+{{< caltax-demo shift "Three shifted copies add to the six entries of the square" >}}
+
+Follow the copies into [matrix columns](matrices.qmd).
+
+## Go deeper
+
+[Read the formal chapter and proof](../algebra/convolution.qmd).
+
+::: {.callout-note collapse="true"}
+## Check in Python
+
+```python
+from caltax import Caltax
+a = Caltax([1,2,3],1)
+assert (a*a)[0,1,1] == 12
+```
+:::

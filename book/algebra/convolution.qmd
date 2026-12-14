@@ -1,5 +1,9 @@
 # Multiplication and convolution
 
+{{< caltax-demo square "Select a coefficient to inspect its contributing pairs" >}}
+
+[Visual guide · Two scoops and the square](../visual-guide/multiplication.qmd)
+
 **Goal.** Multiply two triangles by accumulating contributions and prove the algebraic laws. Assume @thm-polynomial-isomorphism.
 
 ## Where do products go?
@@ -10,11 +14,7 @@ Add triples componentwise. Their entries are nonnegative and their total is $m+n
 
 For $A=(1,2,3)$, expand $x+2y+3z$ against itself. The $yz$ coefficient has two sources, $(2y)(3z)$ and $(3z)(2y)$. Counting one would halve the answer.
 
-```text
-              x²                     1
-          xy      xz             4       6
-       y²     yz     z²       4     12      9
-```
+{{< caltax-demo shift "Shift, scale and add the three copies" >}}
 
 ::: {#thm-product}
 $P_{A\star B}=P_AP_B$. Convolution is commutative, associative, distributive and bilinear with identity the degree-zero list $(1)$.

@@ -1,0 +1,29 @@
+# Finding the best answer {.unnumbered}
+
+Split ten hours between three jobs paying 7, 4 and 2 per hour. The first job is limited to four hours. It uses two supply units per hour and the second uses one, with twelve units available. Grey dots break a rule. The shaded area includes fractional hours. Orange shows the highest whole-hour earnings.
+
+{{< caltax-demo allocation "Allocation grid with the best point marked in orange" >}}
+
+## Try it
+
+Why not put all ten hours into the best-paid job?
+
+::: {.callout-tip collapse="true"}
+## Check your answer
+
+That would break both limits. Four hours on the first job leave four supply units for the second. The remaining two hours go to the third, earning 28 + 16 + 4 = 48.
+:::
+
+## Go deeper
+
+[Read the formal chapter and proof](../optimisation/simplex.qmd).
+
+::: {.callout-note collapse="true"}
+## Check in Python
+
+```python
+from caltax.optimisation import allocate
+optimum = allocate(10,[7,4,2],[[2,1,0],[1,0,0]],[12,4])
+assert optimum == (48, [(4,4,2)])
+```
+:::

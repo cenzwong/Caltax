@@ -1,5 +1,9 @@
 # Changes
 
+## Unreleased — Caltax Visual
+
+Added three-sided SVG notation, a live square on the homepage, eight visual lessons and linked experiments throughout the 20 formal chapters. The existing lattice moved to Growing triangles. The playground now renders bracketed arrays. Fixed composition of mixed rotations and reflections. Added shared SVG export for Python and browsers, notebook display, Quarto shortcodes, animated steps and static print equivalents. The packed coordinate convention and numerical API are unchanged.
+
 ## 0.1.0 — initial implementation
 
 Added a Quarto book, English PDF build, archived Traditional Chinese edition, seven interactive labs, packed Python library, sparse operators, allocation solvers, semiring traces, fixtures, benchmarks and GitHub workflows. Mathematical review and licence confirmation are pending.

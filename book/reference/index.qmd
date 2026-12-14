@@ -1,5 +1,7 @@
 # API reference {.unnumbered}
 
+{{< caltax-product "1;2,3" "1;2,3" >}}
+
 ## Installation {#installation}
 
 From the [repository](https://github.com/cenzwong/Caltax) run `mise install` and `mise exec -- uv sync --locked`. Use `uv run python` inside the checkout. There is no registry release.
@@ -12,6 +14,33 @@ a = Caltax.from_rows([[1],[2,3]])
 assert (a*a).to_vector().tolist() == [1,4,6,4,12,9]
 assert a[0,1,0] == 2
 assert a.rotate().reflect().size == 3
+```
+
+## SVG and notebooks
+
+{{< caltax "a; b,c" >}}
+
+Call `to_svg()` for SVG text or supply a path to save it. The optional display adapter uses Node on your PATH. A notebook with Node available can display an array as its last expression. The numerical API works without Node.
+
+```python
+from caltax import Caltax
+a = Caltax.from_rows([[1],[2,3]])
+svg = (a*a).to_svg(labels="monomial", highlight=[4])
+assert "yz" in svg
+```
+
+Use `labels="index"` for triples and `theme="dark"` for a dark canvas. Highlight values are zero-based packed addresses. To save the same square, use `(a*a).to_svg("square.svg", labels="monomial")`.
+
+## Browser rendering
+
+Import the [SVG module](../assets/caltax-visual.mjs) directly. The functions return SVG strings. Rows may contain numbers or literal text, including fractions. Labels are plain text, without a TeX parser.
+
+```js
+import {renderCaltax, renderEquation} from "./caltax-visual.mjs"
+const A = {type:"caltax", rows:[[1],[2,3]]}
+const svg = renderCaltax(A.rows, {labels:"index"})
+const sum = renderEquation([A, {type:"operator",value:"+"}, A,
+  {type:"operator",value:"="}, {rows:[[2],[4,6]]}])
 ```
 
 ## Construction and access

@@ -1,5 +1,9 @@
 # Computer graphics
 
+{{< caltax-demo patch "Bernstein weights on the edge where w is zero" >}}
+
+[Visual guide · Growing triangles](../visual-guide/growth.qmd)
+
 **Goal.** Convert a triangular control net into ordinary coefficients. Assume barycentric coordinates and the multinomial expansion.
 
 ## A scalar Bézier patch

@@ -1,5 +1,9 @@
 # Differentiation and calculus
 
+{{< caltax-demo derivative "The x derivative takes 1, 4, 6 to 2, 4, 6" >}}
+
+[Visual guide · Two scoops and the square](../visual-guide/multiplication.qmd)
+
 **Goal.** Compute a directional derivative using packed coefficients. Assume the power rule and @thm-product.
 
 ## Lowering degree

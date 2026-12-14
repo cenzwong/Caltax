@@ -1,5 +1,6 @@
 project:
   type: book
+  pre-render: node ../scripts/generate-figures.mjs
   resources:
     - assets/*
 book:
@@ -17,6 +18,8 @@ book:
     left:
       - text: Home
         href: index.qmd
+      - text: Learn
+        href: visual-guide/index.qmd
       - text: Textbook
         href: foundations/intro.qmd
       - text: Playground
@@ -33,6 +36,16 @@ book:
         href: https://github.com/cenzwong/Caltax
   chapters:
     - index.qmd
+    - part: Visual guide
+      chapters:
+        - visual-guide/index.qmd
+        - visual-guide/growth.qmd
+        - visual-guide/addition.qmd
+        - visual-guide/multiplication.qmd
+        - visual-guide/symmetry.qmd
+        - visual-guide/optimisation.qmd
+        - visual-guide/decisions.qmd
+        - visual-guide/matrices.qmd
     - part: Foundations
       chapters:
         - foundations/intro.qmd
