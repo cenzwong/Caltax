@@ -1,5 +1,6 @@
 # Playground {.unnumbered}
 
+::: {.content-visible when-format="html"}
 Choose an experiment. Lists use [packed order](../foundations/indexing.qmd). Calculations stay in your browser.
 
 ```{=html}
@@ -16,5 +17,19 @@ Theoretical count for a packed triangle, computed in Observable JavaScript. The 
 viewof n = Inputs.range([0, 100], {step:1, value:7, label:"Degree"});
 (n+1)*(n+2)/2
 ```
+
+:::
+
+::: {.content-visible when-format="typst"}
+The [online playground](https://cenzwong.github.io/Caltax/playground/) links seven experiments to this book. You can reproduce a small case on paper.
+
+## A paper experiment
+
+Write the addresses 0 to 5 in rows of lengths 1, 2 and 3. Circle the entry with triple $(0,1,1)$. Its address is 4. Now multiply $(1,2,3)$ by itself and list every pair contributing to the circled location. You should find $2\times 3+3\times 2=12$. Swap the two bottom corners of each input. Why is the circled result unchanged? The swap exchanges the products, preserving their sum.
+
+## Storage calculator
+
+For a triangle of degree $n$, add the row lengths from 1 to $n+1$ to obtain $(n+1)(n+2)/2$. Compare this with the $(n+1)^2$ slots of the padded matrix.
+:::
 
 For example a degree-seven array has 36 positions. Read the [worked square](../algebra/convolution.qmd) and [allocation proof](../optimisation/simplex.qmd) offline.

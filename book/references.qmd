@@ -1,4 +1,14 @@
 # References {.unnumbered}
 
+## Source editions
+
+The original teaching draft, *Caltax Algebra* (Traditional Chinese, first edition, December 2026), introduced the triangular examples used here. The [archived edition](https://cenzwong.github.io/Caltax/assets/Caltax_Algebra_Textbook.pdf) includes sparse Python examples and a bilingual glossary. The English edition develops a packed implementation and adds linear operators, constrained optimisation and semiring convolution. The mathematical claims in both editions remain open to independent review.
+
+The [original discussion](https://www.reddit.com/r/mathmemes/comments/1yiqftf/caltax/) supplied the name and visual motivation. Attribution of that post does not imply endorsement of these definitions.
+
+::: {.content-visible when-format="html"}
+## Bibliography
+:::
+
 ::: {#refs}
 :::
