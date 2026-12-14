@@ -4,6 +4,10 @@ project:
   resources:
     - assets/*
 book:
+  announcement:
+    position: above-navbar
+    dismissable: false
+    content: "Inspired by [u/polygon3002’s meme on r/mathmemes ↗](https://www.reddit.com/r/mathmemes/comments/1yiqftf/caltax/)"
   title: Caltax
   author: Caltax contributors
   output-file: Caltax

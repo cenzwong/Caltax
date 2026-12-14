@@ -2,7 +2,7 @@
 
 ## Unreleased — Caltax Visual
 
-Added a homepage banner crediting u/polygon3002 and linking to the original Caltax meme on r/mathmemes.
+Added a site-wide banner above the navigation crediting u/polygon3002 and linking to the original Caltax meme on r/mathmemes.
 
 Added three-sided SVG notation, a live square on the homepage, eight visual lessons and linked experiments throughout the 20 formal chapters. The existing lattice moved to Growing triangles. The playground now renders bracketed arrays. Fixed composition of mixed rotations and reflections. Added shared SVG export for Python and browsers, notebook display, Quarto shortcodes, animated steps and static print equivalents. The packed coordinate convention and numerical API are unchanged.
 

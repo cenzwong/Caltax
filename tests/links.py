@@ -29,10 +29,10 @@ class Page(HTMLParser):
 
 pages = {p: Page(p) for p in root.rglob("*.html") if "site_libs" not in p.parts}
 assert len(pages) == len(list(Path("book").rglob("*.qmd")))
-assert (
-    "https://www.reddit.com/r/mathmemes/comments/1yiqftf/caltax/"
-    in pages[root / "index.html"].links
-)
+meme = "https://www.reddit.com/r/mathmemes/comments/1yiqftf/caltax/"
+for path in pages:
+    header = path.read_text().split('<nav class="navbar', 1)[0]
+    assert meme in header.partition('id="quarto-announcement"')[2], path
 errors = set()
 for p, page in pages.items():
     for link in page.links:

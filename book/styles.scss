@@ -81,18 +81,16 @@ body:has(.landing)
 .landing a:hover {
   text-decoration: underline;
 }
-.origin-banner {
-  padding: 0.6rem 1rem;
+#quarto-announcement {
+  background: #baf3e7;
+  color: #093d3a;
+  border: 0;
+  border-radius: 0;
+  padding: 9px 16px;
+  font: 14px/1.45 system-ui, sans-serif;
   text-align: center;
-  font-size: 0.95rem;
-  color: var(--ink);
-  background: color-mix(in srgb, var(--accent) 8%, transparent);
-  border-bottom: 1px solid var(--line);
-}
-.origin-banner a {
-  color: var(--accent);
-  text-decoration: underline;
-  text-underline-offset: 0.15em;
+  .quarto-announcement-content { margin: auto; }
+  a { color: inherit; font-weight: 600; text-decoration: underline; }
 }
 .hero {
   display: grid;
