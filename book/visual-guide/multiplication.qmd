@@ -26,6 +26,8 @@ Make three copies. Slide the first to the top, the second towards the left and t
 
 {{< caltax-demo shift "Three shifted copies add to the six entries of the square" >}}
 
+[Multiply](#shift-scale-and-add) · [Divide](division.qmd) · [Square root](division.qmd#repeated)
+
 Follow the copies into [matrix columns](matrices.qmd).
 
 ## Go deeper

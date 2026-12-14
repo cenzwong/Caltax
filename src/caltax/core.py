@@ -55,7 +55,7 @@ class Caltax:
         return cls(np.ones(size(degree), dtype=int), degree)
 
     def __getitem__(self, t):
-        return self._v[index(self.degree, t)].item()
+        return self._v.item(index(self.degree, t))
 
     def to_vector(self):
         return self._v.copy()
@@ -134,3 +134,38 @@ class Caltax:
         from shutil import which
 
         return self.to_svg() if which("node") else None
+
+    def divmod(self, divisor, *, trace=False):
+        """Reduced lexicographic division. Optional third result contains snapshots."""
+        from .division import peel
+
+        return peel(self, divisor, trace)
+
+    def divide(self, divisor, *, atol=0.0, rtol=0.0):
+        """Raise ValueError for a remainder outside tolerance."""
+        from .division import agrees
+
+        q, r = self.divmod(divisor)
+        if not agrees(self, r, atol, rtol):
+            raise ValueError("nonzero remainder")
+        return q
+
+    def is_divisible_by(self, divisor, *, atol=0.0, rtol=0.0):
+        from .division import agrees
+
+        return agrees(self, self.divmod(divisor)[1], atol, rtol)
+
+    def sqrt(self):
+        from .inverse import square_root
+
+        return square_root(self)
+
+    def factor(self):
+        from .inverse import factor
+
+        return factor(self)
+
+    def deconvolve(self, divisor, *, method="least_squares"):
+        from .inverse import deconvolve
+
+        return deconvolve(self, divisor, method)

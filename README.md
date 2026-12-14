@@ -36,7 +36,7 @@ assert (a.multiplication_matrix(1) @ a.to_vector()).tolist() == [1, 4, 6, 4, 12,
 
 ## Architecture and decisions
 
-- `book/` holds eight visual lessons and 20 formal chapters from coordinates through polynomial algebra, symmetry, sparse linearisation, optimisation, tropical programming, applications and open questions. Quarto provides search, navigation, MathJax and Typst. Static SVG and JavaScript modules share calculations across the demos. Observable JS supplies a reactive storage calculation. No application server or JavaScript package installation is required.
+- `book/` holds nine visual lessons and 21 formal chapters from coordinates through polynomial algebra, symmetry, sparse linearisation, optimisation, tropical programming, applications and open questions. Quarto provides search, navigation, MathJax and Typst. Static SVG and JavaScript modules share calculations across the demos. Observable JS supplies a reactive storage calculation. No application server or JavaScript package installation is required.
 - `src/caltax/` separates packed NumPy storage from Python pair enumeration, SciPy CSR operators, HiGHS optimisation and SymPy verification. At degree n use i+j+k=n, row j+k, column k and address row(row+1)/2+k. See [API limitations](book/reference/index.qmd) for overflow, symbolic conversion and solver precision.
 - `tests/` exercises algebraic properties, symbolic examples, book code and [shared fixtures](book/assets/cases.json). `examples/` contains executable examples. `research/` records claims and review state. `benchmarks/` generates raw results and charts using the [experiment protocol](research/experiments/README.md). `formal/` describes future work. Tests are not general proofs.
 - Editorial precedents include [HoTT](https://github.com/HoTT/book) for source review, [Book of Proofs](https://bookofproofs.github.io/) for linked statements, [Interactive Linear Algebra](https://sites.math.duke.edu/~jdr/ila.html) for diagrams, [QuantEcon](https://dp.quantecon.org/) for executable lessons, and [Quarto](https://quarto.org/docs/books/) and [Jupyter Book](https://jupyterbook.org/) for multi-format publishing.
@@ -75,3 +75,23 @@ Use the following shortcodes in a chapter one directory below the book root. Sep
 See `book/assets/illustrations.mjs` for diagram names. Quarto runs the generator automatically. For standalone checks run `mise exec -- node scripts/generate-figures.mjs` then `mise exec -- node tests/visual.mjs`. The generated directory and browser copy of the core are ignored. The tracked README figure is the generated square. Refresh it with `cp book/assets/generated/square.svg book/assets/notation.svg` after intentional changes.
 
 The renderer displays fractions such as 1/3 as text. Native MathJax, LaTeX and Typst notation packages remain future work. Quarto currently embeds SVG in the Typst edition.
+
+## Inverse operations · v0.2.0 candidate
+
+Start with [Taking triangles apart](book/visual-guide/division.qmd), then read the [proofs](book/algebra/division.qmd) and [API limits](book/reference/index.qmd). The Triangular Peeling Algorithm is our visual presentation of single-divisor polynomial division with descending lex order. It uses the existing packed scan and reduces at the first nonzero stamp cell. No operator overloads or negative degrees were added.
+
+```python
+from caltax import Caltax
+
+a = Caltax([1, 2, 3], 1)
+c = Caltax([1, 4, 6, 4, 12, 10], 2)
+q, r, steps = c.divmod(a, trace=True)
+assert a * q + r == c and not c.is_divisible_by(a)
+assert (c - r).divide(a) == (c - r).sqrt() == a
+```
+
+Integer and Fraction division stays rational. Browser arithmetic, floating-point checks and dense least squares are numerical. Python factors over the rationals using SymPy. Try `mise exec -- uv run examples/division.py` and `mise exec -- uv run examples/deconvolution.py`. The shared [division cases](book/assets/division.json) drive the browser and both test suites. See the [benchmark protocol](research/experiments/README.md) for the initial measurements.
+
+For optional Chromium verification, serve the combined build as above and run `BOOK_URL=http://127.0.0.1:8000 node tests/peeling.cjs` in an environment where Node can resolve Playwright. Set `CHROMIUM` to use an existing headless executable. Playwright is a test tool only. The website runs locally without it.
+
+Independent review is pending. The six [inverse research questions](book/research/index.qmd#inverse-questions) include pivot stability, geometric factorisation and rational expressions. Sparse and constrained deconvolution remain research directions. The original Traditional Chinese PDF stays unchanged.

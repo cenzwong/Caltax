@@ -16,16 +16,17 @@ Four. The row lengths would be 1, 2, 3 and 4, for ten entries altogether.
 
 ## Caltax without the maths
 
-Start with [two scoops of ice cream](multiplication.qmd), or follow these eight short lessons in order.
+Start with [two scoops of ice cream](multiplication.qmd), or follow these nine short lessons in order.
 
 1. [What is a Caltax?](index.qmd)
 2. [Growing triangles](growth.qmd)
 3. [Adding triangles](addition.qmd)
 4. [Multiplying triangles](multiplication.qmd)
-5. [Flipping triangles](symmetry.qmd)
-6. [Finding the best answer](optimisation.qmd)
-7. [Combining decisions](decisions.qmd)
-8. [Turning triangles into matrices](matrices.qmd)
+5. [Taking triangles apart](division.qmd)
+6. [Flipping triangles](symmetry.qmd)
+7. [Finding the best answer](optimisation.qmd)
+8. [Combining decisions](decisions.qmd)
+9. [Turning triangles into matrices](matrices.qmd)
 
 ## Go deeper
 

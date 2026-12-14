@@ -4,7 +4,14 @@ import { product, permute } from "./math.mjs";
 export const reduceMotion = () =>
   matchMedia("(prefers-reduced-motion: reduce)").matches;
 // Map cell centres through screen space, so responsive SVG scaling cancels out.
-function move(source, target, turn = false, token = null) {
+export function move(
+  source,
+  target,
+  turn = false,
+  token = null,
+  duration = 650,
+  delay = 0,
+) {
   if (!source || !target || reduceMotion()) return;
   const origin = source.getScreenCTM();
   const dest = target.getScreenCTM();
@@ -15,7 +22,6 @@ function move(source, target, turn = false, token = null) {
   const frames = [offset(x, y)];
   if (turn) frames.push(offset(x / 2 + y * 0.28, y / 2 - x * 0.28));
   frames.push(offset(0, 0));
-  const duration = 650;
   if (token) {
     // Keep every summand distinct until the overlapping cells meet.
     const ghost = token.cloneNode(true);
@@ -23,11 +29,19 @@ function move(source, target, turn = false, token = null) {
     ghost.setAttribute("aria-hidden", "true");
     ghost.removeAttribute("data-cell");
     target.parentNode.append(ghost);
-    ghost.animate(frames, { duration, easing: "ease-in-out" }).onfinish = () =>
-      ghost.remove();
+    ghost.animate(
+      delay
+        ? [
+            { ...frames[0], opacity: 0 },
+            { ...frames[0], offset: 0.01, opacity: 1 },
+            frames.at(-1),
+          ]
+        : frames,
+      { duration, delay, fill: "backwards", easing: "ease-in-out" },
+    ).onfinish = () => ghost.remove();
     target.animate(
       [{ opacity: 0, offset: 0 }, { opacity: 0, offset: 0.8 }, { opacity: 1 }],
-      { duration: duration + 100 },
+      { duration: duration + 100, delay, fill: "backwards" },
     );
   } else target.animate(frames, { duration, easing: "ease-in-out" });
 }

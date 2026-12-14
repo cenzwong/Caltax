@@ -1,0 +1,137 @@
+{
+  "python": "3.13.18",
+  "machine": "x86_64",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "sympy": "1.14.0",
+  "cases": [
+    {
+      "stamp": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "m": 2,
+      "d": 6,
+      "stamp_density": 1.0,
+      "dividend_density": 1.0,
+      "results": {
+        "peel": {
+          "domain": "QQ",
+          "setup": {
+            "median_us": 0.17,
+            "peak_bytes": 0
+          },
+          "solve": {
+            "median_us": 580.96,
+            "peak_bytes": 6464
+          },
+          "error": 0.0
+        },
+        "SymPy": {
+          "domain": "QQ",
+          "setup": {
+            "median_us": 479.53,
+            "peak_bytes": 1200
+          },
+          "solve": {
+            "median_us": 1319.9,
+            "peak_bytes": 13908
+          },
+          "error": 0.0
+        },
+        "dense": {
+          "domain": "float64",
+          "setup": {
+            "median_us": 436.96,
+            "peak_bytes": 9060
+          },
+          "solve": {
+            "median_us": 30.3,
+            "peak_bytes": 988
+          },
+          "error": 0.0
+        },
+        "sparse": {
+          "domain": "float64",
+          "setup": {
+            "median_us": 424.07,
+            "peak_bytes": 8964
+          },
+          "solve": {
+            "median_us": 472.28,
+            "peak_bytes": 8081
+          },
+          "error": 0.0
+        }
+      }
+    },
+    {
+      "stamp": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "m": 2,
+      "d": 6,
+      "stamp_density": 0.3333333333333333,
+      "dividend_density": 0.8571428571428571,
+      "results": {
+        "peel": {
+          "domain": "QQ",
+          "setup": {
+            "median_us": 0.19,
+            "peak_bytes": 0
+          },
+          "solve": {
+            "median_us": 334.94,
+            "peak_bytes": 6184
+          },
+          "error": 0.0
+        },
+        "SymPy": {
+          "domain": "QQ",
+          "setup": {
+            "median_us": 501.96,
+            "peak_bytes": 1200
+          },
+          "solve": {
+            "median_us": 1113.74,
+            "peak_bytes": 13156
+          },
+          "error": 0.0
+        },
+        "dense": {
+          "domain": "float64",
+          "setup": {
+            "median_us": 415.06,
+            "peak_bytes": 4372
+          },
+          "solve": {
+            "median_us": 28.06,
+            "peak_bytes": 988
+          },
+          "error": 0.0
+        },
+        "sparse": {
+          "domain": "float64",
+          "setup": {
+            "median_us": 395.67,
+            "peak_bytes": 4372
+          },
+          "solve": {
+            "median_us": 466.02,
+            "peak_bytes": 7601
+          },
+          "error": 0.0
+        }
+      }
+    }
+  ]
+}

@@ -37,3 +37,55 @@ assert.deepEqual(
   [0, 0],
 );
 assert.equal(solve(2, [1, 1, 1], [[1, 0, 0]], [0])[1].winners.length, 2);
+
+{
+  const math = await import("../book/assets/math.mjs");
+  const fs = await import("node:fs");
+  for (const { a, c, q, r } of JSON.parse(
+    fs.readFileSync("book/assets/division.json"),
+  )) {
+    const d = math.divmod(c, a, { trace: true });
+    assert.deepEqual(
+      d.quotient.map((x) => x || 0),
+      q,
+    );
+    assert.deepEqual(d.remainder, r);
+    let residual = c.slice();
+    for (const s of d.steps) {
+      assert.deepEqual(s.residual_before, residual);
+      for (const [t, v] of s.translated_contributions)
+        residual[math.index(t)] -= v;
+      assert.deepEqual(residual, s.residual_after);
+    }
+    if (r.some(Boolean)) assert.throws(() => math.divide(c, a));
+    else
+      assert.deepEqual(
+        math.divide(c, a).map((x) => x || 0),
+        q,
+      );
+  }
+  assert.throws(() => math.divmod([1], [0]));
+  assert.deepEqual(math.divmod([1], [1, 2, 3]).remainder, [1]);
+  assert.equal(
+    math.isDivisible([1, 0, 1e-10], [1, 0, 0], { atol: 1e-9 }),
+    true,
+  );
+}
+{
+  const { squareRoot, fitLinear } = await import("../book/assets/math.mjs");
+  assert.deepEqual(squareRoot([0, 0, 0, 4, -12, 9]), [0, -2, 3]);
+  assert.deepEqual(squareRoot([0, 0, 0, 0, 0, 0]), [0, 0, 0]);
+  assert.throws(() => squareRoot([1, 0, 0, 1, 0, 1]));
+  assert.throws(() => squareRoot([-1, 0, 0, 0, 0, 0]));
+  const q = fitLinear([1, 2, 3], [1, 4, 6, 4, 12, 10]);
+  const error = product([1, 2, 3], q).result.map(
+    (x, i) => x - [1, 4, 6, 4, 12, 10][i],
+  );
+  assert(Math.hypot(...error) < 1);
+  for (const row of [
+    [1, 2, 3, 0, 0, 0],
+    [0, 1, 0, 2, 3, 0],
+    [0, 0, 1, 0, 2, 3],
+  ])
+    assert(Math.abs(row.reduce((s, v, i) => s + v * error[i], 0)) < 1e-12);
+}

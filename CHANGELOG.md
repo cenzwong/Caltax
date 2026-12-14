@@ -1,5 +1,9 @@
 # Changes
 
+## Unreleased — inverse operations
+
+Added rational peeling, reduced remainders, serialisable traces, exact square roots, SymPy factorisation and numerical least squares. Rational polynomial imports now preserve fractions. Added a visual lesson, formal chapter, API examples, client-side experiments, shared fixtures, Chromium checks, research questions and a reproducible division pilot. Packed addresses and degree checks are unchanged. Independent review is pending.
+
 ## Unreleased — Caltax Visual
 
 Added a site-wide banner above the navigation crediting u/polygon3002 and linking to the original Caltax meme on r/mathmemes.

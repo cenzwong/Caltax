@@ -1,3 +1,5 @@
+from fractions import Fraction
+
 import sympy as sp
 
 from .indexing import points
@@ -16,6 +18,8 @@ def coefficients(expr):
     cast = (
         int
         if all(c.is_Integer for c in values)
+        else Fraction
+        if all(c.is_Rational for c in values)
         else float
         if all(c.is_real for c in values)
         else complex

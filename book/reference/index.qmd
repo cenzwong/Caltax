@@ -57,4 +57,26 @@ In `caltax.optimisation`, `enumerate_best(n, objective, feasible)` accepts callb
 
 ## Numerical limits
 
-Integers are exact within the storage type's range. NumPy and sparse arithmetic can overflow or wrap. Convolution accumulates Python integers before conversion, which can raise overflow errors. Mixed types can promote to floating point. Noninteger symbolic coefficients are converted to float or complex. Zero polynomials import at degree zero. Rounding and solver tolerances matter. The playground uses JavaScript numbers, small degrees and approximate clipping with an absolute tolerance of 1e-9.
+Integers are exact within the storage type's range. NumPy and sparse arithmetic can overflow or wrap. Convolution accumulates Python integers before conversion, which can raise overflow errors. Mixed types can promote to floating point. Non-rational numeric symbolic coefficients are converted to float or complex. Zero polynomials import at degree zero. Rounding and solver tolerances matter. The playground uses JavaScript numbers, small degrees and approximate clipping with an absolute tolerance of 1e-9.
+
+## Inverse operations
+
+Call `c.divmod(a)` for quotient and reduced remainder, or use `trace=True` to append a list of immutable steps. `c.divide(a)` raises `ValueError` for a nonzero remainder. `c.is_divisible_by(a)` returns a Boolean. All reject a zero stamp with `ZeroDivisionError`. For smaller dividend degree the quotient is a degree-zero zero sentinel and the remainder is the original data. See [the degree convention](../algebra/division.qmd#peeling).
+
+Integers and `fractions.Fraction` use rational object vectors throughout peeling. Exact polynomial import preserves rational coefficients. Keep exact arrays away from SciPy sparse operations, which require machine dtypes. Floating or complex operands select numerical recovery. Both checks accept finite nonnegative `atol` and `rtol` (default zero), testing each residual against `atol + rtol * abs(c_i)`. A match is numerical only. No tolerance changes pivot selection. A pivot smaller than $10^{-8}$ times the largest magnitude triggers a heuristic warning. Roundoff, overflow and underflow can invalidate a result. Semiring division is unsupported.
+
+```python
+from fractions import Fraction
+from caltax import Caltax
+a = Caltax([2,0,0],1)
+c = Caltax([1,3,5,0,0,0],2)
+q,r,steps = c.divmod(a,trace=True)
+assert q[1,0,0] == Fraction(1,2) and a*q+r == c
+assert steps[0].to_dict()["recovered_coefficient"] == {"num":"1","den":"2"}
+fit = c.deconvolve(a,method="least_squares")
+assert fit.rank == 3 and fit.residual_norm < 1e-12
+```
+
+`step.to_dict()` serialises tuples as lists, rationals with decimal string fields `num` and `den` and complex values with `real` and `imag`. Browser `divmod(c,a,{trace:true})` in `math.mjs` uses the same zero-based step fields with real numbers only. Contributions are pairs of target triple and amount subtracted. Entries after the current quotient index are placeholders. Browser `divide` and `isDivisible` accept numerical tolerances. `squareRoot` checks real quadratics.
+
+Python `sqrt()` returns a rational root with positive leading coefficient for nonzero squares. `factor()` returns a rational scalar and pairs of irreducible factor and exponent. Both require integer or rational inputs and raise `ValueError` for a failed root or factorisation of zero. `deconvolve` converts to double or complex double, requires compatible degrees, and returns `quotient`, `rank`, `condition`, `residual_norm` and `relative_residual` (zero for zero data). Budget memory for the full dense matrix.

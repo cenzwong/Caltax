@@ -46,6 +46,7 @@ book:
         - visual-guide/growth.qmd
         - visual-guide/addition.qmd
         - visual-guide/multiplication.qmd
+        - visual-guide/division.qmd
         - visual-guide/symmetry.qmd
         - visual-guide/optimisation.qmd
         - visual-guide/decisions.qmd
@@ -62,6 +63,7 @@ book:
         - algebra/convolution.qmd
         - algebra/calculus.qmd
         - algebra/graded.qmd
+        - algebra/division.qmd
     - part: Representation theory
       chapters:
         - linearisation/storage.qmd

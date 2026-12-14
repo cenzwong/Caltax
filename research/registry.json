@@ -208,5 +208,174 @@
       "tests/test_book.py"
     ],
     "formalProof": null
+  },
+  {
+    "id": "thm-peeling",
+    "title": "Triangular peeling",
+    "type": "Theorem",
+    "status": "Proof supplied",
+    "review": "Pending independent review",
+    "statement": "Over a field the translated leading region determines a unique quotient and reduced remainder.",
+    "dependencies": [
+      "thm-product",
+      "thm-linearisation"
+    ],
+    "references": [
+      "book/algebra/division.qmd#peeling",
+      "book/references.bib"
+    ],
+    "implementation": "src/caltax/division.py",
+    "tests": [
+      "tests/test_division.py",
+      "tests/math.mjs"
+    ],
+    "formalProof": null
+  },
+  {
+    "id": "thm-root",
+    "title": "Square recovery",
+    "type": "Theorem",
+    "status": "Proof supplied",
+    "review": "Pending independent review",
+    "statement": "A chosen leading scalar root forces every subsequent coefficient in characteristic zero.",
+    "dependencies": [
+      "thm-product"
+    ],
+    "references": [
+      "book/algebra/division.qmd",
+      "book/references.bib"
+    ],
+    "implementation": "src/caltax/inverse.py",
+    "tests": [
+      "tests/test_division.py",
+      "tests/math.mjs"
+    ],
+    "formalProof": null
+  },
+  {
+    "id": "question-geometry",
+    "title": "Inverse operations and geometry",
+    "type": "Open question",
+    "status": "Open",
+    "review": "Pending independent review",
+    "statement": "Which stamp families admit a useful visual test on the original boundary data before peeling?",
+    "dependencies": [
+      "thm-peeling"
+    ],
+    "references": [
+      "book/research/index.qmd#inverse-questions",
+      "book/references.bib"
+    ],
+    "implementation": "book/research/index.qmd",
+    "tests": [
+      "tests/test_division.py",
+      "tests/math.mjs"
+    ],
+    "formalProof": null
+  },
+  {
+    "id": "question-symmetry",
+    "title": "Inverse operations and symmetry",
+    "type": "Open question",
+    "status": "Open",
+    "review": "Pending independent review",
+    "statement": "Permuting variables preserves products and hence divisibility by relabelling every summand. How do reduced remainders transform if the scan order stays fixed?",
+    "dependencies": [
+      "thm-peeling"
+    ],
+    "references": [
+      "book/research/index.qmd#inverse-questions",
+      "book/references.bib"
+    ],
+    "implementation": "book/research/index.qmd",
+    "tests": [
+      "tests/test_division.py",
+      "tests/math.mjs"
+    ],
+    "formalProof": null
+  },
+  {
+    "id": "question-stability",
+    "title": "Inverse operations and stability",
+    "type": "Open question",
+    "status": "Open",
+    "review": "Pending independent review",
+    "statement": "Which variable orders give the smallest noise amplification in the pivot block?",
+    "dependencies": [
+      "thm-peeling"
+    ],
+    "references": [
+      "book/research/index.qmd#inverse-questions",
+      "book/references.bib"
+    ],
+    "implementation": "book/research/index.qmd",
+    "tests": [
+      "tests/test_division.py",
+      "tests/math.mjs"
+    ],
+    "formalProof": null
+  },
+  {
+    "id": "question-factorisation",
+    "title": "Inverse operations and factorisation",
+    "type": "Open question",
+    "status": "Open",
+    "review": "Pending independent review",
+    "statement": "Can support geometry narrow the search for unknown factors despite cancellation?",
+    "dependencies": [
+      "thm-peeling"
+    ],
+    "references": [
+      "book/research/index.qmd#inverse-questions",
+      "book/references.bib"
+    ],
+    "implementation": "book/research/index.qmd",
+    "tests": [
+      "tests/test_division.py",
+      "tests/math.mjs"
+    ],
+    "formalProof": null
+  },
+  {
+    "id": "question-rational",
+    "title": "Inverse operations and rational",
+    "type": "Open question",
+    "status": "Open",
+    "review": "Pending independent review",
+    "statement": "How should equivalent numerator and denominator pairs be simplified and drawn?",
+    "dependencies": [
+      "thm-peeling"
+    ],
+    "references": [
+      "book/research/index.qmd#inverse-questions",
+      "book/references.bib"
+    ],
+    "implementation": "book/research/index.qmd",
+    "tests": [
+      "tests/test_division.py",
+      "tests/math.mjs"
+    ],
+    "formalProof": null
+  },
+  {
+    "id": "question-simplex",
+    "title": "Inverse operations and simplex",
+    "type": "Open question",
+    "status": "Open",
+    "review": "Pending independent review",
+    "statement": "Which simplex layouts preserve the same translation argument and permit efficient traversal with more variables?",
+    "dependencies": [
+      "thm-peeling"
+    ],
+    "references": [
+      "book/research/index.qmd#inverse-questions",
+      "book/references.bib"
+    ],
+    "implementation": "book/research/index.qmd",
+    "tests": [
+      "tests/test_division.py",
+      "tests/math.mjs"
+    ],
+    "formalProof": null
   }
 ]

@@ -1,5 +1,7 @@
 # Playground {.unnumbered}
 
+[Explore division, remainders and square roots](../visual-guide/division.qmd)
+
 ::: {.content-visible when-format="html"}
 Choose an experiment. Lists use [packed order](../foundations/indexing.qmd). Calculations stay in your browser.
 

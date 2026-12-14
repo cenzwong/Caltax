@@ -36,3 +36,14 @@ assert np.allclose([out[j,k] for i,j,k in points(2)],(a*a).to_vector())
 Does the indexing reduction prove an FFT speedup?
 
 **Solution.** No. Padding adds work, floating transforms introduce rounding and sparsity changes the direct cost. The reduction proves correspondence in exact arithmetic. A timing claim needs controlled measurements against appropriate polynomial baselines [@polys].
+
+## Inverse operations under study {#inverse-questions}
+
+The [division chapter](../algebra/division.qmd) establishes the pivot count. The following questions remain open for the project.
+
+- Which stamp families admit a useful visual test on the original boundary data before peeling?
+- Permuting variables preserves products and hence divisibility by relabelling every summand. How do reduced remainders transform if the scan order stays fixed?
+- Which variable orders give the smallest noise amplification in the pivot block?
+- Can support geometry narrow the search for unknown factors despite cancellation?
+- How should equivalent numerator and denominator pairs be simplified and drawn?
+- Which simplex layouts preserve the same translation argument and permit efficient traversal with more variables?

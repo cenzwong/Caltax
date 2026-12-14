@@ -1,0 +1,112 @@
+# Taking triangles apart {.unnumbered}
+
+::: {.content-visible when-format="html"}
+Press **Next**. The top entry tells you how many copies of the stamp landed at the top. Subtract that whole impression. Which number is now exposed on the left?
+
+```{=html}
+<div id="peel" class="inverse">
+<div class="cv-controls">
+<label>Example <select id="sample"></select></label>
+<label>Speed <select id="speed"><option value="3200">Slow</option><option selected value="2000">Normal</option><option value="1100">Fast</option></select></label>
+</div>
+<div class="pair"><label>Stamp A<input id="stamp"></label><label>Dividend C<input id="dividend"></label></div>
+<div class="cv-controls">
+<button id="reset">Reset</button><button id="back">Back</button><button id="play" data-action="play">Play</button><button id="pause">Pause</button><button id="next">Next</button>
+<label>Step <input type="range" min="0" id="step" value="0"></label>
+</div>
+<p id="report" aria-live="polite"></p>
+<div class="pair" id="board"></div>
+<div class="cv-controls">
+<label><input type="checkbox" id="coords">Coordinates</label>
+<label><input type="checkbox" id="poly">Polynomial</label>
+<label><input type="checkbox" id="matrix">Matrix</label>
+<button id="save">Download SVG</button>
+</div>
+<div id="details"></div>
+</div>
+<script type="module" src="../assets/peel.mjs"></script>
+```
+
+Enter numbers in reading order, separated by spaces or commas, through degree eight. Use the slider's arrow keys to revisit steps. The browser uses approximate numbers and shows up to six significant digits. A displayed zero remainder tests machine values only. Use Python fractions for a proof by calculation.
+
+:::
+
+::: {.content-visible when-format="typst"}
+Read the diagram backwards. Start at the top of the product and work out how many copies of the stamp landed there.
+:::
+
+## Read one impression at a time
+
+{{< caltax-demo shift "Add the impressions back to reconstruct the dividend" >}}
+
+In A the stamp starts with 1. The top copy accounts for only 2 of the 4 on the left. That leaves 2 copies to place lower left. Each puts 3 at the bottom centre, so only 6 of the original 12 remain there. The last 3 copies account for those 6 and the final 9.
+
+|Step|Division|Shifted stamp in reading order|What remains|
+|---|---|---|---|
+|1|1 / 1|1 2 3 0 0 0|0 2 3 4 12 9|
+|2|2 / 1|0 2 0 4 6 0|0 0 3 0 6 9|
+|3|3 / 1|0 0 3 0 6 9|0 0 0 0 0 0|
+
+Read these examples in packed order. B takes six steps, including a zero scale. D starts on the left. E splits impressions into halves.
+
+|Example|Stamp|Dividend|Quotient|
+|---|---|---|---|
+|B|1 2 3|2 5 9 2 11 10 0 4 8 3|2 1 3 0 2 1|
+|D|0 2 3|0 2 3 4 12 9|1 2 3|
+|E|2 0 0|1 3 5 0 0 0|1/2 3/2 5/2|
+
+All three leave zero remainder.
+
+## Change one cell
+
+```{=html}
+<div class="inverse" id="change">
+<div class="pair"><label>Stamp<input id="maker" value="1 2 3"></label><label>Original quotient<input id="original" value="1 2 3"></label></div>
+<div class="cv-controls"><label>Change cell <select id="cell"></select></label><label>Add <input id="delta" type="number" value="1"></label></div>
+<div id="comparison" aria-live="polite"></div></div>
+```
+
+Start at the last cell. One extra unit stays there as in C. Now add it to the apex. The first scale changes and every overlapping copy needs another look.
+
+## Where can anything remain?
+
+```{=html}
+<div class="inverse">
+<div class="cv-controls">
+<label>Dividend degree <select id="d"></select></label>
+<label>Stamp degree <select id="m"></select></label>
+<label>Pivot <select id="pivot"></select></label></div>
+<div id="region"></div></div>
+```
+
+The pivot triangle sits inside the dividend. Each outlined Q cell recovers one number. Each R cell supplies a separate check after subtraction. Try stamp degree three and pivot (1,1,1) to see checks along all three sides.
+
+```python
+from caltax import Caltax
+a = Caltax([1,2,3],1)
+q,r = Caltax([1,4,6,4,12,10],2).divmod(a)
+assert q == a and r == Caltax([0,0,0,0,0,1],2)
+```
+
+[Read the proofs and see the same steps as matrix rows](../algebra/division.qmd).
+
+## Recover a repeated stamp {#repeated}
+
+Try `0 0 0 4 -12 9`. The missing top corner forces a zero there. The bottom corners give magnitudes 2 and 3. The negative middle entry forces opposite signs. Change it to 12, then 11. Each pair contributes twice, so 11 cannot work. The explorer takes the largest corner's positive root and checks all six entries to relative tolerance $10^{-12}$.
+
+```{=html}
+<div class="inverse"><label>Squared triangle <input id="squareInput" value="0 0 0 4 -12 9"></label><div id="check" aria-live="polite"></div></div>
+```
+
+## When the top measurement slips
+
+Keep the hidden triangle at (1,2,3). Use a stamp with bottom row (2,3) and adjustable apex $p$. Add noise only to the product's top cell. Peeling trusts that cell. Least squares fits all six. Compare both errors as you shrink $p$.
+
+```{=html}
+<div class="inverse"><div class="cv-controls">
+<label>Apex <input id="strength" type="range" min="0.01" max="2" step="0.01" value="1"></label>
+<label>Noise <input id="noise" type="range" min="-0.1" max="0.1" step="0.001" value="0.01"></label></div>
+<div id="errors" aria-live="polite"></div></div>
+```
+
+For a print experiment take $p=1$ and add 0.01. The first recovered scale grows by 0.01, pushing the next two down by 0.02 and 0.03. These errors grow as the pivot shrinks.
