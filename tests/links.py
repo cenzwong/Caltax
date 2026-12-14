@@ -29,6 +29,10 @@ class Page(HTMLParser):
 
 pages = {p: Page(p) for p in root.rglob("*.html") if "site_libs" not in p.parts}
 assert len(pages) == len(list(Path("book").rglob("*.qmd")))
+assert (
+    "https://www.reddit.com/r/mathmemes/comments/1yiqftf/caltax/"
+    in pages[root / "index.html"].links
+)
 errors = set()
 for p, page in pages.items():
     for link in page.links:

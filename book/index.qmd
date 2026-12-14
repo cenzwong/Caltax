@@ -16,6 +16,7 @@ An introduction to triangular arrays, polynomial multiplication and allocation p
 
 ```{=html}
 <div class="landing">
+<aside class="origin-banner">Caltax was inspired by <a href="https://www.reddit.com/r/mathmemes/comments/1yiqftf/caltax/">u/polygon3002’s meme on r/mathmemes</a>.</aside>
 <section class="hero">
 <div>
 <h1>Mathematics has<br><em>another shape.</em></h1>

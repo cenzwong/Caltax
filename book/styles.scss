@@ -81,6 +81,19 @@ body:has(.landing)
 .landing a:hover {
   text-decoration: underline;
 }
+.origin-banner {
+  padding: 0.6rem 1rem;
+  text-align: center;
+  font-size: 0.95rem;
+  color: var(--ink);
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
+  border-bottom: 1px solid var(--line);
+}
+.origin-banner a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
 .hero {
   display: grid;
   grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr);
