@@ -1,0 +1,27 @@
+name: Check
+on:
+  push:
+  pull_request:
+  workflow_call:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: jdx/mise-action@v5
+      - run: uv sync --locked
+      - run: uv run ruff format --check .
+      - run: uv run ruff check .
+      - run: uv run mypy src
+      - run: uv run pytest
+      - run: node tests/math.mjs
+      - run: bash scripts/build.sh
+      - uses: actions/upload-artifact@v7
+        with:
+          name: textbook
+          path: book/_book
+          retention-days: 7

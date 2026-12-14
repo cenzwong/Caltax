@@ -1,0 +1,24 @@
+# Graded algebra
+
+**Goal.** Decide when multiplication closes and which elements have inverses. Assume @thm-product.
+
+## Keeping the layers
+
+An element of $\bigoplus_{n\ge0}\mathcal C_n(K)$ is a sequence of homogeneous layers with finite support. Add matching layers and define layer $d$ of a product by summing $A_m\star B_n$ over $m+n=d$. For example $(1+x)(1+y)$ has layers $1$, $x+y$, and $xy$. A single triangle of degree one cannot store those three layers under our rules.
+
+**Theorem.** This direct sum is isomorphic as a graded commutative algebra to $K[x,y,z]$.
+
+**Proof.** Sum the homogeneous images. Every polynomial splits uniquely by total degree, which gives the inverse by @thm-polynomial-isomorphism. Linearity holds layer by layer. Distributing the finite sums and regrouping by degree preserves products by @thm-product, and the degree-zero unit maps to one. For $n>0$, squaring $x^n$ yields $x^{2n}$ outside its original layer. Degree zero alone is closed.
+
+```python
+from caltax import Caltax as C
+x,y = C([1,0,0],1), C([0,1,0],1)
+layers = [C.ones(0), x+y, x*y]
+assert sum(a.evaluate(2,3,0) for a in layers) == 12
+```
+
+## Exercise and solution
+
+Can $1+x$ have a polynomial inverse? Which elements are units?
+
+**Solution.** For nonzero polynomials the top homogeneous parts have nonzero product. Indeed the lexicographically largest monomials multiply to the unique largest product because adding an exponent preserves lexicographic inequalities. Their coefficients multiply to a nonzero field element. Degrees therefore add, and only two degree-zero elements can multiply to one. Exactly the nonzero constants are units. This reasoning depends on the coefficient domain [@polys].

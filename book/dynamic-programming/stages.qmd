@@ -1,0 +1,27 @@
+# Dynamic programming
+
+**Goal.** Recover stage choices from a table of optimal scores. Assume max-plus convolution and packed indices. See [@dp] for the wider dynamic programming setting.
+
+## A production schedule
+
+Two shifts each make one item of type X, Y or Z. Rewards by type are $(1,2,3)$ and $(2,5,1)$. An order for one Y and one Z earns either $2+1=3$ or $3+5=8$. A table storing only 8 loses the assignment. Store an attaining pair of addresses beside the score.
+
+For shift $s$ with score table $F_s$, let $V_s$ give the best cumulative score at each total. Start with a single zero score at degree zero. Then $V_s=V_{s-1}\star_{\max} F_s$.
+
+**Proof of optimality.** Partition all feasible schedules by the last choice. With that choice fixed, the remaining total determines an independent prefix problem. Replacing the prefix by a better one preserves feasibility and adds exactly its improvement to the reward. Induction from the empty prefix gives the recurrence. Following stored splits backwards removes one shift at a time and recovers an attaining schedule.
+
+```python
+from caltax import Caltax
+from caltax.semiring import MAX_PLUS
+a,b = Caltax([1,2,3],1), Caltax([2,5,1],1)
+v,path = a.convolve(b,MAX_PLUS,trace=True)
+assert v[0,1,1] == 8 and path[4] == (2,1)
+```
+
+Trace keeps the first attaining split for reachable states. For more stages keep each map and feed the left address back through the preceding map. In budget allocation let stages be departments splitting fixed budgets. Min-plus minimises additive costs. Boolean convolution propagates feasibility alone.
+
+## Exercise and solution
+
+A scheduler prohibits repeating the same type on successive shifts. Why can the table fail?
+
+**Solution.** Prefixes XY and YX share a total. Only YX permits a following Y. Discarding YX because XY earned more can lose the optimum. Include the last type in the state before pruning.

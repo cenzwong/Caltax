@@ -1,0 +1,26 @@
+# Numerical simulation
+
+**Goal.** Derive a stable averaging step on a finite lattice. Assume matrix eigenvectors [@ila].
+
+## A reflecting boundary
+
+Connect two triples when one token can be moved between boxes to turn one into the other. Each positive source has two destinations, so the vertex degree $d_s$ is at most six. Define the graph Laplacian $(Lu)_s=\sum_{t\sim s}(u_s-u_t)$. Missing boundary edges carry no flux.
+
+**Proposition.** For $0\le h\le1/6$, the diffusion step $u'=u-hLu$ preserves the sum and cannot increase the maximum.
+
+**Proof.** Each undirected edge contributes equal and opposite differences to the total. The new central weight $1-hd_s$ is nonnegative and together with $h$ per neighbour sums to one. Hence each output is a convex average. Also $u^\top Lu=\sum_{\{s,t\}}(u_s-u_t)^2$ by grouping both ends, giving nonnegative real eigenvalues for this symmetric matrix.
+
+At degree one every vertex touches both others. Starting with a unit at the apex and $h=1/6$ leaves $2/3$ there.
+
+```python
+import numpy as np
+L = 3*np.eye(3)-np.ones((3,3))
+u = np.array([1.,0.,0.])
+assert np.allclose(u-L@u/6,[2/3,1/6,1/6])
+```
+
+## Exercise and solution
+
+Why is the zero eigenspace one-dimensional?
+
+**Solution.** Zero energy forces equality along each edge. Every point reaches the apex by transferring all remaining tokens to the first box. Thus values are constant, and constants indeed have zero energy.

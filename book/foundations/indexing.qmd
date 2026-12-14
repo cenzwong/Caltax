@@ -1,0 +1,39 @@
+# Coordinates and indexing
+
+**Goal.** Locate an entry in constant many arithmetic operations and invert the address without rounding. Assume @def-caltax and elementary inequalities.
+
+## Three weights, two coordinates
+
+For $n>0$ divide the indices by $n$. The resulting barycentric weights sum to one. With vertices $U,V,W$ the drawn point is $(iU+jV+kW)/n$. For a nondegenerate triangle, subtract $U$ and use independence of $V-U,W-U$ to recover $j/n,k/n$. This is the same uniqueness argument as a change of basis [@ila]. At degree zero draw a single point without dividing.
+
+Moving a token from the first to the third box increases the row and column together. Moving it from the second to the third leaves the row unchanged.
+
+::: {#def-caltax-index}
+Use zero-based row $r=j+k$, column $c=k$ and triangular number $h_r=r(r+1)/2$. The packed address is $p=h_r+c$.
+:::
+
+## Inverting an address
+
+**Proposition.** These addresses form a bijection onto the integers from zero through $N_n-1$.
+
+**Proof.** In row $r$ the triples are $(n-r,r-c,c)$ for $0\le c\le r$. They occupy the interval $[h_r,h_{r+1})$ of integers since $h_{r+1}-h_r=r+1$. The intervals abut, start at zero and end just before $h_{n+1}=N_n$ by @thm-element-count. Thus exactly one interval contains a valid address. Solving $r(r+1)\le2p$ for the largest integer $r$ gives
+$$r=\left\lfloor(\sqrt{8p+1}-1)/2\right\rfloor,\quad k=p-h_r,\quad j=r-k,\quad i=n-r.$$
+
+For degree four and address eight, $6\le8<10$, hence $r=3,c=2$ and the triple is $(1,1,2)$. The degree matters even though it does not appear in the row formula.
+
+```python
+from math import isqrt
+from caltax.indexing import coords, index
+p = 8
+r = (isqrt(8*p + 1) - 1) // 2
+assert coords(4,p) == (1,1,2)
+assert index(4,(1,1,2)) == p
+```
+
+Taking the integer square root first is safe because the comparison is against odd integer thresholds $2r+1$. A floating square root can round up near a large perfect square.
+
+## Exercise and solution
+
+At degree five, recover the last two addresses of row four. What happens one step later?
+
+**Solution.** The row starts at 10. Addresses 13 and 14 give $(1,1,3)$ and $(1,0,4)$. Address 15 starts row five at $(0,5,0)$. Consecutive packed entries need not be geometric neighbours.

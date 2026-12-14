@@ -1,0 +1,3 @@
+# conj-fast-convolution
+
+Conjecture only. At degree 32 on the machine recorded in book/assets/results.json, a padded SciPy fftconvolve square including grid conversion and repacking will take less median wall time than Caltax.convolve, with maximum absolute coefficient error below 1e-9. Use NumPy default_rng(42) uniform [0,1) float64 entries and one thread, one warmup and seven alternating paired trials. A slower median or a larger error refutes this version. Report versions, memory and all samples. This compares implementations only. The degree-one test in the research chapter checks indexing and cannot establish this timing claim.

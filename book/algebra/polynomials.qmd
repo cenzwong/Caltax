@@ -1,0 +1,36 @@
+# Polynomial correspondence
+
+**Goal.** Translate entries into formal monomial coefficients and track the multiplicity hidden in a symmetric tensor. Assume @thm-basis and laws of exponents.
+
+## One monomial per site
+
+A homogeneous polynomial of degree $n$ is a linear combination of monomials whose exponents sum to $n$. Include the zero polynomial in each such space. Write
+$$P_C(x,y,z)=\sum_{(i,j,k)\in I_n}C_{ijk}x^iy^jz^k.$$
+We work with formal coefficients [@polys]. Over a finite field distinct polynomials can define the same function on field elements. Sampling values alone can therefore lose information.
+
+::: {#thm-polynomial-isomorphism}
+$C\mapsto P_C$ is a vector space isomorphism onto the homogeneous part of degree $n$ in $K[x,y,z]$.
+:::
+
+**Proof.** The sum distributes over addition and scaling. Each coordinate basis vector maps to a distinct monomial. Every allowed monomial occurs and its coefficient is unique in the formal polynomial. Reading coefficients in packed order is a two-sided inverse.
+
+For instance $2x^2-3yz$ has list $(2,0,0,0,-3,0)$. Its degree-two structure survives an absent $z^2$ term. A bare zero expression, however, carries no preferred degree. Our importer selects zero for that degree.
+
+## The factor of two
+
+For a real symmetric matrix $H$, the quadratic form $v^\top H v$ with $v=(x,y,z)^\top$ includes both $H_{23}yz$ and $H_{32}zy$. Thus the preceding example needs $H_{23}=H_{32}=-3/2$. More generally a symmetric array with $n$ ordered slots has $n!/(i!j!k!)$ equal contributions to a term with those counts, by choosing the slots for each variable. A packed list of orbit values and a packed polynomial have the same size but can use different scaling.
+
+```python
+from sympy import symbols
+from caltax import Caltax
+x,y,z = symbols("x y z")
+c = Caltax.from_polynomial(2*x**2 - 3*y*z)
+assert c.evaluate(2,1,3) == -1
+assert c.to_polynomial() == 2*x**2 - 3*y*z
+```
+
+## Exercise and solution
+
+Which real symmetric tensor entry gives coefficient 12 on $xyz$? What is the obstruction in characteristic two?
+
+**Solution.** All six orders of three distinct letters occur, so each entry is 2. In characteristic two the multiplier six vanishes. One cannot recover an orbit value by dividing by it.

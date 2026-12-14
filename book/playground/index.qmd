@@ -1,0 +1,20 @@
+# Playground {.unnumbered}
+
+Choose an experiment. Lists use [packed order](../foundations/indexing.qmd). Calculations stay in your browser.
+
+```{=html}
+<div id="lab"><label>Experiment <select id="mode"></select></label><div id="inputs"></div><div id="result" aria-live="polite"></div></div>
+<script type="module" src="../assets/lab.mjs"></script>
+```
+
+## Storage calculator
+
+Theoretical count for a packed triangle, computed in Observable JavaScript. The performance explorer above compares these counts with allocation measurements.
+
+```{ojs}
+//| echo: false
+viewof n = Inputs.range([0, 100], {step:1, value:7, label:"Degree"});
+(n+1)*(n+2)/2
+```
+
+For example a degree-seven array has 36 positions. Read the [worked square](../algebra/convolution.qmd) and [allocation proof](../optimisation/simplex.qmd) offline.

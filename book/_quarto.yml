@@ -1,0 +1,81 @@
+project:
+  type: book
+  resources:
+    - assets/*
+book:
+  title: Caltax
+  author: Caltax contributors
+  output-file: Caltax
+  repo-url: https://github.com/cenzwong/Caltax
+  repo-branch: main
+  repo-subdir: book
+  repo-actions: [edit, issue]
+  search: true
+  navbar:
+    background: light
+    logo: assets/logo.svg
+    left:
+      - text: Home
+        href: index.qmd
+      - text: Textbook
+        href: foundations/intro.qmd
+      - text: Playground
+        href: playground/index.qmd
+      - text: Research
+        href: research/index.qmd
+      - text: API Reference
+        href: reference/index.qmd
+      - text: Contribute
+        href: contribute.qmd
+    right:
+      - icon: github
+        text: GitHub
+        href: https://github.com/cenzwong/Caltax
+  chapters:
+    - index.qmd
+    - part: Foundations
+      chapters:
+        - foundations/intro.qmd
+        - foundations/indexing.qmd
+        - foundations/spaces.qmd
+        - foundations/symmetry.qmd
+    - part: Caltax algebra
+      chapters:
+        - algebra/polynomials.qmd
+        - algebra/convolution.qmd
+        - algebra/calculus.qmd
+        - algebra/graded.qmd
+    - part: Representation theory
+      chapters:
+        - linearisation/storage.qmd
+        - linearisation/operators.qmd
+        - linearisation/structure.qmd
+    - part: Optimisation
+      chapters:
+        - optimisation/simplex.qmd
+        - optimisation/programming.qmd
+        - tropical-algebra/semirings.qmd
+        - dynamic-programming/stages.qmd
+    - part: Applications
+      chapters:
+        - applications/probability.qmd
+        - applications/graphics.qmd
+        - applications/simulation.qmd
+        - applications/performance.qmd
+    - research/index.qmd
+    - exercises/index.qmd
+    - playground/index.qmd
+    - reference/index.qmd
+    - contribute.qmd
+    - references.qmd
+bibliography: references.bib
+format:
+  html:
+    theme:
+      light: [cosmo, styles.scss]
+      dark: [darkly, styles.scss]
+    code-copy: true
+    html-math-method: mathjax
+    toc: true
+  typst:
+    toc: true

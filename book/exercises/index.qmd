@@ -1,0 +1,19 @@
+# Exercises and solutions {.unnumbered}
+
+## A checksum that fails
+
+Swap the two middle entries of a degree-one vector after appending a degree-zero constant as a separate first slot. Can evaluation at all ones detect this?
+
+**Solution.** The sum is unchanged. Evaluate at the three unit vectors and at zero instead. Subtract the value at zero from each of the first three results to recover the coefficients.
+
+## Design an operator
+
+Construct the degree-one input matrix for multiplication by $y$. Which output positions are unreachable?
+
+**Solution.** Its columns are the degree-two unit vectors at addresses 1, 3 and 4. The missing addresses 0, 2 and 5 have no factor $y$. Verify in the [matrix builder](../playground/index.qmd) with input A set to 0,1,0.
+
+## A constraint with ties
+
+In the simulator set all prices to one. Predict the change in both decision modes.
+
+**Solution.** Every feasible allocation has score equal to the budget. All feasible lattice points tie, and the full clipped polygon is optimal in continuous mode.

@@ -1,0 +1,28 @@
+# Differentiation and calculus
+
+**Goal.** Compute a directional derivative using packed coefficients. Assume the power rule and @thm-product.
+
+## Lowering degree
+
+For positive degree define $(D_xC)_{ijk}=(i+1)C_{i+1,j,k}$ on $I_{n-1}$. Exchange the role of the first coordinate with the second or third for $D_y,D_z$. The offset matters. We are reading the source of the output exponent $i$, which must have been $i+1$. A term independent of $x$ contributes nothing.
+
+**Proposition.** $P_{D_xC}=\partial_xP_C$. Consequently the derivative obeys the product rule.
+
+**Proof.** On each monomial the power rule reduces its first exponent by one and multiplies by the previous exponent. Reindex the surviving terms to obtain the displayed coefficients. In a product of two monomials the factor is the sum of their first exponents. Splitting that sum is exactly differentiating each factor in turn. Distribute over all pairs using @thm-product. Constants have zero derivative, represented in code by degree-zero zero. When a factor is constant, omit its vanishing term before adding arrays of different degrees.
+
+## Slicing a square
+
+For $P=(x+2y+3z)^2$, $D_y$ gives coefficients $(4,8,12)$. The direction $v=(1,-1,0)$ transfers weight between two coordinates while keeping their sum fixed. By expanding $P(u+tv)$ to first order in $t$, the directional derivative is $v_xD_x+v_yD_y+v_zD_z$. In this example it gives $-2(x+2y+3z)$.
+
+```python
+from caltax import Caltax
+a = Caltax([1,2,3],1)
+b = a*a
+assert b.differentiate("x") - b.differentiate("y") == -2*a
+```
+
+## Exercise and solution
+
+Show that $x\partial_xP+y\partial_yP+z\partial_zP=nP$ for a homogeneous polynomial.
+
+**Solution.** The three operators restore each monomial with multipliers $i,j,k$. Their sum is $n$. This also supplies a coefficientwise check for symbolic differentiation [@polys].

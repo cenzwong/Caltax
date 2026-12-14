@@ -1,0 +1,9 @@
+.venv/
+.*_cache/
+__pycache__/
+.hypothesis/
+.quarto/
+_book/
+dist/
+.playwright-cli/
+book/_pdf/

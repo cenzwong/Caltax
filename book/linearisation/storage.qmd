@@ -1,0 +1,30 @@
+# Vector and matrix representation
+
+**Goal.** Recover a triangle from two different storage layouts. Assume @def-caltax-index.
+
+## Packing and padding
+
+Define $\operatorname{vec}(C)_p=C_{ijk}$ with the canonical address. Another layout uses a square matrix
+$$M_{r,c}=\begin{cases}C_{n-r,r-c,c}&c\le r,\\0&c>r.\end{cases}$$
+For $(1,4,6,4,12,9)$ this is
+$$\begin{bmatrix}1&0&0\\4&6&0\\4&12&9\end{bmatrix}.$$
+The zero above 6 is padding. A zero replacing 6 would be an actual coefficient.
+
+**Proposition.** Packing and padding are linear bijections onto $K^{N_n}$ and the lower triangular matrices of size $n+1$, respectively.
+
+**Proof.** Both operations copy coordinates with fixed zero padding, hence commute with linear combinations. The inverse address formula recovers each packed value. For the square layout read $M_{j+k,k}$, which substitutes to $C_{i,j,k}$. Conversely all lower triangular entries are recovered and upper entries were zero. Admitting arbitrary upper entries would break injectivity of the read operation.
+
+```python
+from caltax import Caltax
+a = Caltax([1,2,3],1)
+m = a.to_matrix()
+assert Caltax.from_matrix(m) == a
+assert (m@m).shape == (2,2)
+assert (a*a).to_matrix().shape == (3,3)
+```
+
+## Exercise and solution
+
+How many scalars are wasted by square padding? Why does ordinary matrix multiplication fail here?
+
+**Solution.** Subtract $N_n$ from $(n+1)^2$ to obtain $n(n+1)/2$. Ordinary square multiplication preserves side length, but convolution of two positive equal degrees doubles degree. A matrix representing the multiplication map needs a different domain and codomain [@ila].

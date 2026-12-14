@@ -1,0 +1,32 @@
+# Linear and integer programming
+
+**Goal.** Build a covering problem from @thm-linearisation. Assume the previous chapter and componentwise inequalities.
+
+## Coefficients as decisions
+
+Instead of selecting one site, choose a nonnegative weight $b_\beta$ at **every** site. Each unit placed at $\beta$ contributes a translated pattern $A$. For target lower bounds $d$ and costs $c$ solve
+$$\min c^\top b,\qquad T_A^{(n)}b\ge d,\qquad b\ge0.$$
+There are $N_n$ decisions and $N_{n+\deg A}$ coverage tests. Production batches can supply several outputs at once. Distribution design can use the same pattern for neighbouring demands. An exact inverse problem replaces bounds by equality. Fitting polynomial coefficients within a tolerance adds upper bounds as well.
+
+**Proposition.** Supplying $-T_A^{(n)}$ and $-d$ as upper-bound data to a minimising LP solver preserves every feasible vector and cost.
+
+**Proof.** Multiply each inequality by $-1$, reversing its order. This operation is its own inverse. Neither costs nor variable bounds change. If both triangles vary, the output contains products of two decisions and is generally bilinear. Already the scalar map $(a,b)\mapsto ab$ fails additivity on $(1,0)+(0,1)$.
+
+## One batch type
+
+For $A=(1,2,3)$ and $n=0$, demand $(2,2,3)$ gives $b\ge2$, $2b\ge2$, $3b\ge3$. At unit cost the minimum is 2.
+
+```python
+from caltax import Caltax
+from caltax.optimisation import cover
+result = cover(Caltax([1,2,3],1),0,[1],[2,2,3])
+assert result.success and result.fun == 2
+```
+
+The HiGHS interface [@highs] uses floating arithmetic. Inspect residuals against a scale appropriate to the model. This routine allows fractional batches. Enumerating triples of a fixed total solves a different integer problem.
+
+## Exercise and solution
+
+Change demand to $(1,3,3)$. What does a whole-batch requirement cost?
+
+**Solution.** The maximum of $1,3/2,1$ is $3/2$. With integer batches take the ceiling 2, paying an extra half. This ceiling argument uses one decision and positive yields. It does not justify componentwise rounding for general integer programmes.

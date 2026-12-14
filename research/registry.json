@@ -1,0 +1,212 @@
+[
+  {
+    "id": "def-caltax",
+    "title": "Fixed degree",
+    "type": "Definition",
+    "status": "Definition",
+    "review": "Pending independent review",
+    "statement": "A scalar function on nonnegative triples summing to n.",
+    "dependencies": [],
+    "references": [
+      "book/foundations/intro.qmd#def-caltax",
+      "book/references.bib"
+    ],
+    "implementation": "src/caltax/core.py",
+    "tests": [
+      "tests/test_caltax.py",
+      "tests/test_book.py"
+    ],
+    "formalProof": null
+  },
+  {
+    "id": "thm-element-count",
+    "title": "Cardinality",
+    "type": "Theorem",
+    "status": "Proven",
+    "review": "Pending independent review",
+    "statement": "There are (n+1)(n+2)/2 positions.",
+    "dependencies": [
+      "def-caltax"
+    ],
+    "references": [
+      "book/foundations/intro.qmd#thm-element-count",
+      "book/references.bib"
+    ],
+    "implementation": "src/caltax/indexing.py",
+    "tests": [
+      "tests/test_caltax.py",
+      "tests/test_book.py"
+    ],
+    "formalProof": null
+  },
+  {
+    "id": "def-caltax-index",
+    "title": "Address",
+    "type": "Definition",
+    "status": "Definition",
+    "review": "Pending independent review",
+    "statement": "p=(j+k)(j+k+1)/2+k.",
+    "dependencies": [
+      "def-caltax"
+    ],
+    "references": [
+      "book/foundations/indexing.qmd#def-caltax-index",
+      "book/references.bib"
+    ],
+    "implementation": "src/caltax/indexing.py",
+    "tests": [
+      "tests/test_caltax.py",
+      "tests/test_book.py"
+    ],
+    "formalProof": null
+  },
+  {
+    "id": "thm-basis",
+    "title": "Coordinate basis",
+    "type": "Theorem",
+    "status": "Proven",
+    "review": "Pending independent review",
+    "statement": "Single-site indicators form a basis.",
+    "dependencies": [
+      "def-caltax",
+      "thm-element-count"
+    ],
+    "references": [
+      "book/foundations/spaces.qmd#thm-basis",
+      "book/references.bib"
+    ],
+    "implementation": "src/caltax/core.py",
+    "tests": [
+      "tests/test_caltax.py",
+      "tests/test_book.py"
+    ],
+    "formalProof": null
+  },
+  {
+    "id": "thm-symmetry",
+    "title": "Dihedral action",
+    "type": "Theorem",
+    "status": "Proven",
+    "review": "Pending independent review",
+    "statement": "R³=S²=I and SRS=R².",
+    "dependencies": [
+      "def-caltax"
+    ],
+    "references": [
+      "book/foundations/symmetry.qmd#thm-symmetry",
+      "book/references.bib"
+    ],
+    "implementation": "src/caltax/symmetry.py",
+    "tests": [
+      "tests/test_caltax.py",
+      "tests/test_book.py"
+    ],
+    "formalProof": null
+  },
+  {
+    "id": "thm-polynomial-isomorphism",
+    "title": "Homogeneous representation",
+    "type": "Theorem",
+    "status": "Proven",
+    "review": "Pending independent review",
+    "statement": "Degree n arrays correspond linearly and bijectively to ternary homogeneous forms.",
+    "dependencies": [
+      "thm-basis"
+    ],
+    "references": [
+      "book/algebra/polynomials.qmd#thm-polynomial-isomorphism",
+      "book/references.bib"
+    ],
+    "implementation": "src/caltax/polynomial.py",
+    "tests": [
+      "tests/test_caltax.py",
+      "tests/test_book.py"
+    ],
+    "formalProof": null
+  },
+  {
+    "id": "thm-product",
+    "title": "Convolution",
+    "type": "Theorem",
+    "status": "Proven",
+    "review": "Pending independent review",
+    "statement": "Coefficient convolution represents ordinary polynomial multiplication.",
+    "dependencies": [
+      "thm-polynomial-isomorphism"
+    ],
+    "references": [
+      "book/algebra/convolution.qmd#thm-product",
+      "book/references.bib"
+    ],
+    "implementation": "src/caltax/convolution.py",
+    "tests": [
+      "tests/test_caltax.py",
+      "tests/test_book.py"
+    ],
+    "formalProof": null
+  },
+  {
+    "id": "thm-linearisation",
+    "title": "Sparse columns",
+    "type": "Theorem",
+    "status": "Proven",
+    "review": "Pending independent review",
+    "statement": "The multiplication matrix columns are translated copies of A.",
+    "dependencies": [
+      "def-caltax-index",
+      "thm-product"
+    ],
+    "references": [
+      "book/linearisation/operators.qmd#thm-linearisation",
+      "book/references.bib"
+    ],
+    "implementation": "src/caltax/operators.py",
+    "tests": [
+      "tests/test_caltax.py",
+      "tests/test_book.py"
+    ],
+    "formalProof": null
+  },
+  {
+    "id": "exp-packed-storage",
+    "title": "Storage baseline",
+    "type": "Experiment",
+    "status": "Experimental",
+    "review": "Pending independent review",
+    "statement": "Measure incremental traced allocations and warm-operation times for generated arrays.",
+    "dependencies": [
+      "thm-element-count",
+      "thm-linearisation"
+    ],
+    "references": [
+      "book/applications/performance.qmd#exp-packed-storage",
+      "book/references.bib"
+    ],
+    "implementation": "benchmarks/run.py",
+    "tests": [
+      "benchmarks/run.py"
+    ],
+    "formalProof": null
+  },
+  {
+    "id": "conj-fast-convolution",
+    "title": "FFT crossover",
+    "type": "Conjecture",
+    "status": "Conjecture",
+    "review": "Pending independent review",
+    "statement": "A padded FFT will beat the direct Python loop at equal degree 32 on dense float64 data under the specified protocol.",
+    "dependencies": [
+      "thm-product",
+      "exp-packed-storage"
+    ],
+    "references": [
+      "research/conjectures/fft.md",
+      "book/references.bib"
+    ],
+    "implementation": "book/research/index.qmd",
+    "tests": [
+      "tests/test_book.py"
+    ],
+    "formalProof": null
+  }
+]

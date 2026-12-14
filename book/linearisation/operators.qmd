@@ -1,0 +1,49 @@
+# Linearisation theory
+
+**Goal.** Construct a multiplication matrix column by column and compose two such maps. Assume @thm-product and matrix multiplication [@ila].
+
+## Fix one input
+
+Fix degree-$m$ array $A$. The map $L_A(B)=A\star B$ is linear in degree-$n$ input $B$. Let $T_A^{(n)}$ have rows indexed by $I_{m+n}$ and columns by $I_n$, both packed. Its dimensions are $\binom{m+n+2}{2}\times\binom{n+2}{2}$.
+
+::: {#thm-linearisation}
+$$
+(T_A^{(n)})_{\gamma,\beta}=
+\begin{cases} A_{\gamma-\beta}&\gamma-\beta\in I_m,\\0&\text{otherwise}.\end{cases}
+$$
+Then $\operatorname{vec}(A\star B)=T_A^{(n)}\operatorname{vec}(B)$.
+:::
+
+**Proof.** Apply $L_A$ to the basis vector $e_\beta$. Only the term with second index $\beta$ survives in each output sum. Its first index must be $\gamma-\beta$. If a coordinate is negative there is no such term. This proves the column formula. Expand $B=\sum_\beta B_\beta e_\beta$ and apply linearity to get the matrix equation.
+
+Each column has exactly as many nonzeros as $A$ because translation by $\beta$ is injective. Even a dense triangle can give a sparse operator when the input degree is large.
+
+## A numerical check
+
+For $P_A=x+2y+3z$, the columns represent $xP_A,yP_A,zP_A$.
+$$
+T_A^{(1)}=\begin{bmatrix}1&0&0\\2&1&0\\3&0&1\\0&2&0\\0&3&2\\0&0&3\end{bmatrix},\quad
+T_A^{(1)}\begin{bmatrix}1\\2\\3\end{bmatrix}=
+\begin{bmatrix}1\\4\\6\\4\\12\\9\end{bmatrix}.
+$$
+The fifth row reads $3B_y+2B_z$, accounting for both contributions to $yz$.
+
+## Composition
+
+If $B$ has degree $b$, then
+$$T_{A\star B}^{(n)}=T_A^{(n+b)}T_B^{(n)}.$$
+Indeed on every degree-$n$ input $C$ the right side gives $A\star(B\star C)$ and the left gives $(A\star B)\star C$. Associativity makes the outputs equal on every basis vector, hence all columns agree.
+
+```python
+from caltax import Caltax
+a = Caltax([1,2,3],1)
+T = a.multiplication_matrix(1)
+assert (T @ a.to_vector()).tolist() == [1,4,6,4,12,9]
+assert ((a*a).multiplication_matrix(1) != a.multiplication_matrix(2) @ T).nnz == 0
+```
+
+## Exercise and solution
+
+For nonzero $A$ over a field, can a tall multiplication matrix have dependent columns?
+
+**Solution.** A dependence gives a nonzero $B$ with $P_AP_B=0$. The leading monomial argument in the graded algebra chapter excludes this. The map is injective, though a general target need not be divisible by $P_A$.

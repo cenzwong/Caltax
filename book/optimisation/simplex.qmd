@@ -1,0 +1,34 @@
+# Simplex-based optimisation
+
+**Goal.** Compare integer and continuous choices and recognise an optimal face. Assume @def-caltax and linear inequalities.
+
+## Entries as scores
+
+The allocation $t=(i,j,k)$ labels a decision. Store its score $f(t)$ and a separate Boolean feasibility mask. A forbidden point with score zero could otherwise beat a valid negative score. Scanning all true entries and retaining the largest value and all ties takes $\Theta(n^2)$ evaluations for constant-time tests, by @thm-element-count. Enumeration works for nonlinear scores too.
+
+For real resources use $x,y,z\ge0$, $x+y+z=n$. At positive $n$ divide by $n$ to obtain the unit simplex $\Delta_2$. Scale constraint bounds accordingly. Cutting the triangle by linear half-planes leaves a convex polygon, possibly empty or reduced to a segment or point. This geometric simplex is distinct from the simplex algorithm for linear programming.
+
+**Proposition.** On a nonempty clipped triangle a linear objective attains its maximum at a vertex. The entire optimal set is the convex hull of all maximising vertices.
+
+**Proof.** A polygon can be triangulated by joining one vertex to all nonadjacent vertices, so each point is a convex combination of vertices. For a segment use its endpoints and for a point use itself. The score is the same combination of vertex scores. It cannot exceed the largest, and equality requires every positive weight to fall on a maximiser.
+
+## Ten units
+
+Maximise $7i+4j+2k$ with $i+j+k=10$, $2i+j\le12$ and $i\le4$. Substituting for $k$ gives
+$$20+5i+2j=20+2(2i+j)+i\le20+24+4=48.$$
+Both inequalities must be tight. This gives $(4,4,2)$, which is feasible and integral, proving uniqueness in both models. The [playground](../playground/index.qmd) uses these same inputs.
+
+```python
+from caltax.optimisation import allocate, continuous
+args = (10,[7,4,2],[[2,1,0],[1,0,0]],[12,4])
+assert allocate(*args) == (48,[(4,4,2)])
+assert continuous(*args).fun == -48
+```
+
+The solver minimises the negative objective [@highs]. Always check success before interpreting a new instance.
+
+## Exercise and solution
+
+At budget two maximise $i+j$ subject to $2i+2j\le3$. Compare the answers.
+
+**Solution.** The continuous optimum is the segment $i+j=1.5,k=0.5$ in the triangle. Integer choices reach only 1 at $(1,0,1)$ and $(0,1,1)$. Rounding each coordinate independently can break the budget.

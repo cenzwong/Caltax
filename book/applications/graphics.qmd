@@ -1,0 +1,25 @@
+# Computer graphics
+
+**Goal.** Convert a triangular control net into ordinary coefficients. Assume barycentric coordinates and the multinomial expansion.
+
+## A scalar Bézier patch
+
+For barycentric $u,v,w$ define the Bernstein weights $B_{ijk}=n!u^iv^jw^k/(i!j!k!)$. A patch combines control heights as $\sum h_{ijk}B_{ijk}$. Apply the same rule coordinate by coordinate for a surface in three dimensions. Ordinary monomial coefficients [@polys] include the factorial multiplier.
+
+**Proposition.** The height lies between the smallest and largest control heights.
+
+**Proof.** Each weight is nonnegative. Expanding $(u+v+w)^n=1$ shows that the weights sum to one. Multiply the lower and upper bounds for each height by the corresponding weight and sum.
+
+At degree two a single unit control at $(1,1,0)$ contributes $2uv$, giving height $1/2$ halfway along that edge. Treating the control as an ordinary coefficient would halve the height.
+
+```python
+from caltax import Caltax
+patch = Caltax([0,2,0,0,0,0],2)
+assert patch.evaluate(.5,.5,0) == .5
+```
+
+## Exercise and solution
+
+Which controls influence the edge $w=0$?
+
+**Solution.** All terms with $k>0$ vanish. The remaining $n+1$ weights reduce to binomial weights. Two patches sharing these controls in the same geometric order agree on the entire edge.

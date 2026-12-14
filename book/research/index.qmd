@@ -1,0 +1,34 @@
+# Research directions
+
+**Goal.** Form a falsifiable question about a candidate algorithm. Assume @thm-product. All research below awaits independent review. The [registry](https://github.com/cenzwong/Caltax/blob/main/research/registry.json) separates proof status from review.
+
+## A reduction to two dimensions
+
+Assign coefficient $C_{ijk}$ to grid cell $(j,k)$ and fill all other cells with zero. In the product the two stored coordinates add independently and the missing first coordinate is determined by the output degree. Thus ordinary two-dimensional linear convolution agrees on the triangular support. Padding each axis to length at least $m+n+1$ prevents cyclic wraparound because each output index lies between zero and $m+n$.
+
+For two degree-one arrays the grid needs side three. Side two would wrap the $y^2$ coefficient to the origin. Check a larger case numerically.
+
+```python
+from caltax import Caltax
+from caltax.indexing import points
+from scipy.signal import fftconvolve
+import numpy as np
+a = Caltax([1,2,3],1)
+grid = np.array([[1.,3.],[2.,0.]])
+out = fftconvolve(grid,grid)
+assert np.allclose([out[j,k] for i,j,k in points(2)],(a*a).to_vector())
+```
+
+## Open problems {#questions}
+
+1. **Complexity.** Compare padded FFT, polynomial multiplication, direct pairs and repeated sparse maps. At what degree and density does each win under an error bound? See the [experiment](../applications/performance.qmd) for a baseline.
+2. **Optimisation.** Compare sparse constraint assembly with a conventional LP, integer solver and staged dynamic programme on matching feasible sets.
+3. **Representation.** Decompose the permutation action into invariant subspaces and compare symmetric tensor scalings.
+4. **Spectra.** Compare the no-flux graph in [simulation](../applications/simulation.qmd) with fixed boundary values. Which modes survive?
+5. **Generalisation.** For $d$ coordinates summing to $n$, placing $d-1$ separators among $n+d-1$ positions gives $\binom{n+d-1}{d-1}$ entries. Two, three and four coordinates give a line, triangle and tetrahedron. A shared implementation is future work.
+
+## Exercise and solution
+
+Does the indexing reduction prove an FFT speedup?
+
+**Solution.** No. Padding adds work, floating transforms introduce rounding and sparsity changes the direct cost. The reduction proves correspondence in exact arithmetic. A timing claim needs controlled measurements against appropriate polynomial baselines [@polys].

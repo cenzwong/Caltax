@@ -1,0 +1,36 @@
+# Symmetry and transformations
+
+**Goal.** Generate the six triangle symmetries and project onto invariant arrays. Assume function composition and the coordinate basis of @thm-basis.
+
+## Reading versus moving
+
+Define $(RC)_{ijk}=C_{jki}$ and $(SC)_{ijk}=C_{ikj}$. These formulas tell a **destination** where to read. For the value at $(1,0,0)$ to move, solve $(j,k,i)=(1,0,0)$. Its new position is $(0,1,0)$. A diagram helps distinguish this motion from a permutation of subscripts.
+
+```text
+    1          3          1
+  2   3      1   2      3   2
+    C          RC         SC
+```
+
+::: {#thm-symmetry}
+$R^3=S^2=I$ and $SRS=R^{-1}$. In every positive degree these transformations generate a group isomorphic to $D_3\simeq S_3$.
+:::
+
+**Proof.** Cycling a triple three times restores it. Swapping its last two entries twice also restores it. Reading successively through $S,R,S$ sends $(i,j,k)$ to $(i,k,j)$, then $(k,j,i)$, then $(k,i,j)$, exactly two cycles. Thus $SR=R^2S$. Move every reflection to the right in any word and reduce exponents. At most six words $R^a S^b$ remain, $0\le a<3$, $0\le b<2$. They induce six distinct permutations on the three corner basis vectors when $n>0$. These exhaust the vertex permutations and realise the rotations and reflections of the equilateral triangle. At degree zero the action is trivial.
+
+## An averaging operator
+
+Over the reals let $P=\frac16\sum_g g$ over the six symmetries. Left multiplication by any symmetry permutes the summands, so $hP=P$. Every invariant array is fixed by averaging. Consequently $P^2=P$, a projection in the language of [@ila]. Division by six requires care over finite fields.
+
+```python
+from caltax import Caltax
+a = Caltax([1,2,3],1)
+b = a + a.rotate() + a.rotate().rotate()
+assert ((b + b.reflect()) * (1/6)).to_vector().tolist() == [2,2,2]
+```
+
+## Exercise and solution
+
+How many independent parameters describe a fully symmetric degree-two triangle?
+
+**Solution.** The three permutations of $(2,0,0)$ form one orbit and those of $(1,1,0)$ form another. Each orbit must carry one common value. The two disjoint orbit indicators are independent, so the answer is two.

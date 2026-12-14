@@ -1,0 +1,26 @@
+# Structured computational operators
+
+**Goal.** Read a sparse map from its action on a basis. Assume @thm-basis and sparse matrix notation.
+
+## One column at a time
+
+A permutation operator places a single 1 in each column at the destination of its basis element. Its inverse is its transpose because distinct columns are orthogonal unit vectors [@ila]. In contrast, $D_x$ sends $e_{ijk}$ to $i e_{i-1,j,k}$ if $i>0$ and to zero otherwise. At degree two the matrix is
+$$\begin{bmatrix}2&0&0&0&0&0\\0&1&0&0&0&0\\0&0&1&0&0&0\end{bmatrix}.$$
+Read it against the packed square of $x+2y+3z$ to get $(2,4,6)$.
+
+**Proposition.** For positive degree $n$ over the reals, $D_x$ has rank $N_{n-1}$ and nullity $n+1$.
+
+**Proof.** Each output basis vector has a unique contributing source, obtained by increasing its first coordinate by one. Its multiplier is nonzero, so the images span. The remaining columns are precisely the $n+1$ sources with $i=0$. No other dependence is possible because the nonzero columns occupy distinct rows.
+
+```python
+from caltax.operators import derivative
+D = derivative(2,"x")
+assert D.nnz == 3
+assert (D @ [1,4,6,4,12,9]).tolist() == [2,4,6]
+```
+
+## Exercise and solution
+
+A graph operator subtracts each adjacent value from a multiple of the central value. Which multiplier kills constants?
+
+**Solution.** For $d$ neighbours a constant $a$ contributes $ma-da$, zero for every $a$ exactly when $m=d$. Boundary rows therefore need different diagonals. We use this operator in numerical simulation.

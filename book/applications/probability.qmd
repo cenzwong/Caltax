@@ -1,0 +1,26 @@
+# Probability distributions
+
+**Goal.** Compute a count distribution using @thm-product. Assume independent events and the polynomial representation [@polys].
+
+## Two draws
+
+A count distribution is a nonnegative triangle with sum one. Its polynomial is a probability generating function. For two independent counts the probability of a particular pair is the product of the two probabilities. Distinct splits of one total are disjoint events, so adding those products gives standard convolution. The interpretation imposes normalisation without changing the arithmetic.
+
+**Proposition.** Independent draws with probabilities $p,q,r$ summing to one give degree-$n$ mass
+$$\frac{n!}{i!j!k!}p^iq^jr^k.$$
+**Proof.** Multiply $px+qy+rz$ once per draw. The coefficient counts ways to select the $i$ first outcomes and then $j$ second outcomes among the remaining draws. The leftover $k$ are forced. Evaluation at all ones proves normalisation.
+
+For two fair draws the mixed terms each have probability $2/9$. Summing the three mixed positions gives $2/3$.
+
+```python
+from caltax import Caltax
+from math import isclose
+p = Caltax.ones(1)*(1/3)
+assert isclose((p*p).evaluate(1,1,1),1)
+```
+
+## Exercise and solution
+
+What if the second draw always repeats the first?
+
+**Solution.** The marginals remain uniform, yet the mixed mass is zero. All three diagonal outcomes have probability $1/3$. Independence was essential to the product step.

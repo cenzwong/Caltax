@@ -1,0 +1,5 @@
+[tools]
+python = "3.13.18"
+uv = "0.13.15"
+node = "26.15.0"
+"aqua:quarto-dev/quarto-cli" = "1.11.9"

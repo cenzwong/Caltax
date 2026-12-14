@@ -1,0 +1,40 @@
+# Multiplication and convolution
+
+**Goal.** Multiply two triangles by accumulating contributions and prove the algebraic laws. Assume @thm-polynomial-isomorphism.
+
+## Where do products go?
+
+For $A$ of degree $m$ and $B$ of degree $n$, set
+$$(A\star B)_\gamma=\sum_{\alpha+\beta=\gamma}A_\alpha B_\beta.$$
+Add triples componentwise. Their entries are nonnegative and their total is $m+n$, proving degree compatibility. On basis elements the rule reads $e_\alpha\star e_\beta=e_{\alpha+\beta}$. A product by one monomial translates the entire input triangle inside a larger one.
+
+For $A=(1,2,3)$, expand $x+2y+3z$ against itself. The $yz$ coefficient has two sources, $(2y)(3z)$ and $(3z)(2y)$. Counting one would halve the answer.
+
+```text
+              x²                     1
+          xy      xz             4       6
+       y²     yz     z²       4     12      9
+```
+
+::: {#thm-product}
+$P_{A\star B}=P_AP_B$. Convolution is commutative, associative, distributive and bilinear with identity the degree-zero list $(1)$.
+:::
+
+**Proof.** Distribute the two finite polynomial sums. Each pair contributes $A_\alpha B_\beta$ to the monomial with exponent $\alpha+\beta$. Collecting like powers gives the stated formula. The two operand orders yield equal polynomials by commutativity in $K[x,y,z]$. Both bracketings of three operands yield $P_AP_BP_C$ by associativity. Likewise multiplication against $aB+bC$ gives $aP_AP_B+bP_AP_C$ for equal-degree $B,C$. Injectivity in each output degree transfers these equalities back to arrays, establishing linearity in the second slot and by symmetry the first. Taking $a=b=1$ gives distributivity. The constant one acts identically in every degree.
+
+## A direct algorithm
+
+Start with $N_{m+n}$ zeros. Visit each pair of addresses once, recover the triples and add the scalar product at the sum address. After any prefix the accumulator contains exactly the contributions visited, by induction on the prefix length. The direct loop visits $N_mN_n$ pairs including zeros. Sparse polynomial algorithms can skip empty terms [@polys].
+
+```python
+from caltax import Caltax
+a = Caltax([1,2,3],1)
+assert (a*a).to_vector().tolist() == [1,4,6,4,12,9]
+assert (a*a).evaluate(1,1,1) == 36
+```
+
+## Exercise and solution
+
+Multiply $x+y$ by $y+z$. Does the sum of all output coefficients always equal the product of the input sums?
+
+**Solution.** The terms are $xy+xz+y^2+yz$, hence $(0,1,1,1,1,0)$. Evaluation at $(1,1,1)$ adds all coefficients, and @thm-product says this evaluation factors. It is a useful check that cannot detect a mistaken permutation.

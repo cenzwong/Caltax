@@ -1,0 +1,11 @@
+# Contribute {.unnumbered}
+
+Start with a [focused issue](https://github.com/cenzwong/Caltax/issues/new/choose) or a small correction using the edit link. Read the [contribution guide](https://github.com/cenzwong/Caltax/blob/main/CONTRIBUTING.md). A proof and an independent review are separate milestones.
+
+## Development setup {#setup}
+
+Review `mise.toml`, trust the checkout and run `mise install`, `mise exec -- uv sync --locked` and `mise exec -- quarto preview book`. Include relevant tests and sources with a pull request.
+
+## Editorial note
+
+The English text, diagrams and code were developed with substantial AI assistance. Mathematical arguments await independent human review. The owner supplied the original Traditional Chinese teaching draft. The proposed MIT software and CC BY-SA 4.0 content terms await owner confirmation. The supplied PDF retains its own rights.

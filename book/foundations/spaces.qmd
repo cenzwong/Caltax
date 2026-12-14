@@ -1,0 +1,32 @@
+# Vector spaces
+
+**Goal.** Construct a basis and use it to distinguish an arbitrary array from a linear price model. Assume the field laws and @def-caltax-index.
+
+## Superposing arrays
+
+For arrays of the same degree set $(aC+bD)_t=aC_t+bD_t$. Each vector space axiom holds after evaluation at every position because it holds in $K$. Equality at all positions is equality of functions. For example, adding degree-one lists $(1,2,3)$ and $(4,5,6)$ gives $(5,7,9)$. There is no canonical positionwise addition of triangles with different numbers of rows.
+
+Let $e_t$ be one at $t$ and zero elsewhere. Think of pressing a single key in an otherwise silent instrument. Scaling that key changes one coefficient only.
+
+::: {#thm-basis}
+The $e_t$ form a basis of $\mathcal C_n(K)$ of dimension $N_n$.
+:::
+
+**Proof.** At any position $s$, the sum $\sum_t C_t e_t$ evaluates to $C_s$. Thus it spans. If $\sum_t a_t e_t=0$, evaluation at $s$ forces $a_s=0$ for every $s$, proving independence. Apply @thm-element-count. Compare the general basis criterion in [@ila].
+
+## What linear prices miss
+
+Over the reals a price model produces $C_{ijk}=ai+bj+ck$. For degree two the corner values $2a,2b,2c$ determine the prices. The value at $(1,1,0)$ must be their first two corners' average. A discount for mixing two goods may violate this equation. The space of all arrays has six dimensions, whereas these price schedules have three.
+
+```python
+from caltax import Caltax as C
+discount = C([0,1,0,0,0,0],2)
+prices = C([10,8,6,6,4,2],2)
+assert (prices - 2*discount)[1,1,0] == 6
+```
+
+## Length and an exercise
+
+For real coefficients define $\langle A,B\rangle=\sum_t A_tB_t$. In particular the squared length of $(1,2,3)$ is 14. Why does every permutation of the addresses preserve this inner product when applied to both operands?
+
+**Solution.** Substitute $s=\pi(t)$ in $\sum_t A_{\pi(t)}B_{\pi(t)}$. Every position occurs once because $\pi$ is bijective. Permuting only one operand can change the answer, as swapping the two occupied positions of distinct basis vectors shows.

@@ -1,0 +1,34 @@
+# Computational performance
+
+**Goal.** Separate element counts from memory measurements. Assume @thm-element-count and the sparse representation in [@polys].
+
+## Counting entries
+
+A square layout uses $(n+1)^2$ scalar slots. A dense exponent cube uses $(n+1)^3$. A full three-symbol tensor of order $n$ has $3^n$ slots. Symmetry partitions those tensor slots by counts, leaving $N_n$ orbits. A sparse polynomial with $s$ nonzeros stores $s$ values plus keys.
+
+**Proposition.** Packing saves a fraction $n/(2(n+1))$ of the square slots.
+
+**Proof.** Subtract $N_n/(n+1)^2=(n+2)/(2(n+1))$ from one. Thus even at large degrees the fractional saving stays below one half. For degree eight it saves 36 slots out of 81.
+
+```python
+from caltax import Caltax
+a = Caltax.ones(8)
+assert a.to_vector().nbytes == 45*a.dtype.itemsize
+assert a.to_matrix().nbytes == 81*a.dtype.itemsize
+```
+
+## Measured storage {#exp-packed-storage}
+
+**Experimental, awaiting review.** One degree-eight run retained 544 traced bytes for a new packed object and 800 for the padded matrix. These include tracked overhead. Results are specific to this environment. The two constructors perform different work. Comparing times does not isolate geometry.
+
+![Live traced allocations at degree eight.](../assets/memory.svg)
+
+![Median times for one square at degree eight.](../assets/time.svg)
+
+Download [raw measurements](../assets/results.json) or inspect the [runner](https://github.com/cenzwong/Caltax/blob/main/benchmarks/run.py). On a seeded int64 input we warm each operation once, take a separate Python tracemalloc snapshot of retained and peak incremental bytes, then time seven single calls and report the median. Native allocations invisible to the tracer, pre-existing inputs and cached objects can affect interpretation. These are not process resident sizes. Symmetric orbits use float64 after dividing by multiplicity. SymPy uses symbolic integers. CSR measures a linear operator, including its separate construction and a batch of 100 applications. The two optimisation runs use the ten-unit fixture irrespective of storage degree.
+
+## Exercise and solution
+
+If one matrix costs $B$ to build and $a$ per application, when does it beat direct cost $d$ per call?
+
+**Solution.** Solve $B+ka<kd$. If $d>a$, require $k>B/(d-a)$. Otherwise a nonnegative build cost cannot be recovered. Include input conversion in the relevant costs.

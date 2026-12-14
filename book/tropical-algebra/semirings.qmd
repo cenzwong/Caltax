@@ -1,0 +1,31 @@
+# Tropical Caltax algebra
+
+**Goal.** Change the meaning of a convolution without changing its addresses. Assume the pair rule of @thm-product.
+
+## Paths instead of products
+
+A semiring supplies associative multiplication, commutative associative addition, their identities and distributivity, with additive zero absorbing under multiplication. Accumulate
+$$(A\star B)_\gamma=\bigoplus_{\alpha+\beta=\gamma} A_\alpha\otimes B_\beta.$$
+For standard arithmetic use $+,\times$ with identities $0,1$. For reachability use OR, AND with false, true. In max-plus use maximum and ordinary addition with $-\infty,0$. In min-plus use minimum and ordinary addition with $+\infty,0$ [@tropical]. Keep only the appropriate infinity in each tropical domain.
+
+**Proposition.** A degree-zero entry equal to the multiplicative identity is a two-sided convolution identity.
+
+**Proof.** There is exactly one split with a zero-degree operand. Its product equals the other coefficient by the identity law and accumulation from additive zero leaves it unchanged. For max-plus, translation preserves ordering, so $a+\max(b,c)=\max(a+b,a+c)$, giving distributivity. The minimum argument is identical.
+
+## Negative rewards
+
+Let the stage rewards be $(-4,-3,-1)$ and $(-2,-5,-3)$. For total $(1,1,0)$ the alternatives pay $-9$ and $-5$. The best is $-5$. Starting the maximum at zero would invent a better decision.
+
+```python
+from caltax import Caltax as C
+from caltax.semiring import MAX_PLUS, MIN_PLUS
+a,b = C([-4,-3,-1],1), C([-2,-5,-3],1)
+assert a.convolve(b, MAX_PLUS)[1,1,0] == -5
+assert a.convolve(b, MIN_PLUS)[1,1,0] == -9
+```
+
+## Exercise and solution
+
+If the first stage can use only boxes one or three and the second only box two, which totals are reachable?
+
+**Solution.** Boolean products are true only at the splits giving $(1,1,0)$ and $(0,1,1)$. OR combines alternatives without counting their multiplicities.

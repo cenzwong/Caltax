@@ -1,0 +1,32 @@
+name: Release artifacts
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: read
+jobs:
+  artifacts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: jdx/mise-action@v5
+      - run: |
+          uv sync --locked
+          test "v$(uv run python -c 'from importlib.metadata import version; print(version("caltax"))')" = "$GITHUB_REF_NAME"
+          uv run pytest
+          node tests/math.mjs
+          bash scripts/build.sh
+          export SOURCE_DATE_EPOCH=$(git log -1 --format=%ct)
+          uv build
+          cp book/_book/Caltax.pdf "dist/Caltax-$GITHUB_REF_NAME.pdf"
+          tar -czf "dist/html-$GITHUB_REF_NAME.tar.gz" -C book/_book .
+          printf '%s %s\n' "$GITHUB_REF_NAME" "$GITHUB_SHA" > dist/VERSION
+          mise ls --current --json > dist/tools.json
+          sha256sum uv.lock >> dist/VERSION
+          cat dist/VERSION CHANGELOG.md > dist/RELEASE-NOTES.md
+      - uses: actions/upload-artifact@v7
+        with:
+          name: caltax-${{ github.ref_name }}
+          path: dist/

@@ -1,0 +1,48 @@
+# Introduction to Caltax
+
+**Goal.** Turn a fixed budget into an array, count its entries and explain what the geometry records. You need only addition and the idea of a function.
+
+## A budget of two
+
+Two identical tokens go into three labelled boxes. Putting both into box one takes one decision. Putting one in each of boxes two and three also takes one decision, even though there are two possible orders of placement. We record totals, so exchanging the tokens has no effect.
+
+```text
+             (2,0,0)
+        (1,1,0)   (1,0,1)
+   (0,2,0)   (0,1,1)   (0,0,2)
+```
+
+The diagram separates **positions** from **values**. If a customer pays 5 per token in box one, 3 in box two and 1 in box three, write $5i+3j+k$ at each position. The bottom row reads $6,4,2$. Changing prices changes the entries while leaving the six choices intact.
+
+::: {#def-caltax}
+For a nonnegative integer degree $n$, put
+$$I_n=\{(i,j,k)\in\mathbb Z_{\ge0}^3:i+j+k=n\}.$$
+A **Caltax** over a field $K$ is a function $C:I_n\to K$. Write $\mathcal C_n(K)$ for all such functions and $C_{i,j,k}$ for a value.
+:::
+
+The name comes from a [post by u/polygon3002](https://www.reddit.com/r/mathmemes/comments/1yiqftf/caltax/). The rules here follow the supplied *Caltax Algebra* teaching draft, chapters 1–6, with independent derivations. They are project conventions. A vector can store every value just as well. Drawing a triangle makes the three choices and the boundary where one box empties visible.
+
+## How much space?
+
+::: {#thm-element-count}
+There are $N_n=\binom{n+2}{2}=(n+1)(n+2)/2$ entries.
+:::
+
+**Proof.** Write $i$ stars, a separator, $j$ stars, a separator and $k$ stars. The two separator positions in a string of length $n+2$ determine the triple uniquely, even with adjacent separators. Conversely every pair of distinct positions yields a triple by counting stars in the three gaps. Choosing the pair proves the formula.
+
+Degree zero has one outcome, the empty allocation. Dropping it would lose the constant term needed later. The next three sizes are 3, 6 and 10.
+
+```python
+from caltax import Caltax
+from caltax.indexing import points
+prices = Caltax([5*i + 3*j + k for i,j,k in points(2)], 2)
+assert prices.to_vector().tolist() == [10, 8, 6, 6, 4, 2]
+```
+
+## Exercise and solution
+
+Three tokens have ten allocations. How many give every box at least one? How does the argument extend to $n\ge3$?
+
+**Solution.** Reserve one token for each box. The remaining triple has degree $n-3$, and adding back the reserved tokens reverses this map. There are $\binom{n-1}{2}$ choices, just one for three tokens.
+
+For the connection between coordinate lists and geometric vectors see [@ila].

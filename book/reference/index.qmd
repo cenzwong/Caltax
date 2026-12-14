@@ -1,0 +1,31 @@
+# API reference {.unnumbered}
+
+## Installation {#installation}
+
+From the [repository](https://github.com/cenzwong/Caltax) run `mise install` and `mise exec -- uv sync --locked`. Use `uv run python` inside the checkout. There is no registry release.
+
+## Examples {#examples}
+
+```python
+from caltax import Caltax
+a = Caltax.from_rows([[1],[2,3]])
+assert (a*a).to_vector().tolist() == [1,4,6,4,12,9]
+assert a[0,1,0] == 2
+assert a.rotate().reflect().size == 3
+```
+
+## Construction and access
+
+`Caltax.from_vector(vector, degree)`, `from_rows(rows)`, `from_matrix(matrix)` and `from_polynomial(expression)` copy numeric data. Supply consecutive rows of lengths one through degree plus one, square lower triangular matrices, or homogeneous SymPy expressions in plain symbols x, y, z. Use trusted expressions only. `zeros(degree)` and `ones(degree)` create integer arrays. `shape` lists row lengths, `size` counts entries, `degree` fixes the index sum and `dtype` is the packed NumPy dtype. `to_vector()` and `to_matrix()` return copies. `argmin()` and `argmax()` return the first packed attaining triple.
+
+## Operations
+
+Addition and subtraction require equal degrees. Multiplying by a scalar scales entries. Multiplying two arrays convolves. `rotate()` and `reflect()` implement the canonical permutations. `to_polynomial()` expands a SymPy expression. `evaluate(x,y,z)` substitutes values. `differentiate(axis)` accepts x, y, z or 0, 1, 2. `multiplication_matrix(input_degree)` returns a SciPy CSR matrix. Only matrices use the @ operator.
+
+`convolve(other, ring, trace=False)` defaults to STANDARD. Import MAX_PLUS, MIN_PLUS, BOOLEAN or Semiring from `caltax.semiring`. Tropical trace returns the result and a dictionary of packed splits. Boolean values use zero and one. Use finite scores or the appropriate unreachable infinity.
+
+In `caltax.optimisation`, `enumerate_best(n, objective, feasible)` accepts callbacks of one triple. `allocate(n,c,A,b)` returns the integer maximum and all maximisers under upper bounds. `continuous(n,c,A,b)` minimises the negative score. `cover(a,n,c,d)` minimises cost under convolution lower bounds. Both return SciPy solver results.
+
+## Numerical limits
+
+Integers are exact within the storage type's range. NumPy and sparse arithmetic can overflow or wrap. Convolution accumulates Python integers before conversion, which can raise overflow errors. Mixed types can promote to floating point. Noninteger symbolic coefficients are converted to float or complex. Zero polynomials import at degree zero. Rounding and solver tolerances matter. The playground uses JavaScript numbers, small degrees and approximate clipping with an absolute tolerance of 1e-9.

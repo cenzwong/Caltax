@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "Cite the version and commit used for your calculations."
+title: "Caltax — The Open Mathematics Project"
+authors:
+  - name: Caltax contributors
+version: 0.1.0
+repository-code: "https://github.com/cenzwong/Caltax"
+type: software
