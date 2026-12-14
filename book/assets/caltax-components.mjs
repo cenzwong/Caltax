@@ -1,3 +1,4 @@
+import { mountProduct } from "./multiply.mjs";
 import { renderCaltax, rowsOf, monomial } from "./caltax-visual.mjs";
 import { points, product } from "./math.mjs";
 import {
@@ -118,6 +119,7 @@ export class CaltaxDemo extends HTMLElement {
     if (kind === "square" && this.hasAttribute("canonical")) s.a = [...f.a];
     if (kind === "comparison" || kind === "graded") return;
     this.ready = true;
+    if (kind === "multiply") return mountProduct(this, f, download);
     this.innerHTML =
       '<div class="cv-controls">' +
       controls(kind, s) +

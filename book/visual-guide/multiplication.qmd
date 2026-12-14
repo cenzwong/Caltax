@@ -1,45 +1,109 @@
 # Multiplying triangles {.unnumbered}
 
-Imagine one kind of vanilla, two kinds of chocolate and three kinds of strawberry. Pick one variety for the first scoop, then pick again for the second. Each of the six varieties can go with any of the six, including itself. The triangle groups the 36 ordered choices by flavour. The number under each cone counts the orders for that pair.
+## Where do the scaling values come from?
+
+Read these two degree-one triangles from the apex down, then left to right.
+
+| Source triangle $A$ | Multiplier triangle $B$ |
+|:---:|:---:|
+| {{< caltax "4;5,6" >}} | {{< caltax "1;2,3" >}} |
+| $P_A=4x+5y+6z$ | $P_B=x+2y+3z$ |
+
+- **Position** records exponents. The apex stands for $x$, the lower left for $y$ and the lower right for $z$. At higher degrees each position still stands for one monomial, such as $yz$.
+- **Value** gives its coefficient. The 2 in $B$ means $2y$. The letters are variables. We have **not** assigned $x=1$, $y=2$ or $z=3$.
+- **Movement** represents multiplication by a monomial. Moving a term changes its exponents.
+- **Scaling** represents multiplication by a number. It changes the coefficients while keeping their positions.
+
+**A tells us what to copy. B tells us where each copy goes and how much to scale it.** We can swap these roles because ordinary polynomial multiplication is commutative.
+
+## Why make three copies?
+
+Distribute the whole first polynomial over the terms of the second.
+
+$$
+\begin{aligned}
+P_A P_B &= P_A(x+2y+3z) \\
+        &= P_A\cdot x + P_A\cdot(2y) + P_A\cdot(3z) \\
+        &= (4x+5y+6z)x \\
+        &\quad + 2(4x+5y+6z)y \\
+        &\quad + 3(4x+5y+6z)z.
+\end{aligned}
+$$
+
+Each line of the expansion uses the same $4x+5y+6z$. We need three copies because all three positions of $B$ are nonzero. The apex gives $1x$, so its copy keeps its values. The lower left gives $2y$, so its copy doubles. The lower right gives $3z$, so its copy triples. **The factors come directly from B.** Change an entry to zero and you can skip that copy.
+
+## Shift, scale and add
+
+**Shift.** Multiplying by a variable raises its exponent by one.
+
+$$
+\begin{aligned}
+x^iy^jz^k\cdot x &= x^{i+1}y^jz^k \\
+x^iy^jz^k\cdot y &= x^iy^{j+1}z^k \\
+x^iy^jz^k\cdot z &= x^iy^jz^{k+1}.
+\end{aligned}
+$$
+
+In our layout, all degree-two terms containing $x$ occupy the upper triangle ($x^2,xy,xz$). The terms containing $y$ form the lower-left triangle and those containing $z$ form the lower-right one. This is why the copies move in different directions.
+
+**Scale.** For the $2y$ copy, first double every entry.
+
+$$2(4x+5y+6z)=8x+10y+12z.$$
+
+Now shift into the $y$ region to get $8xy+10y^2+12yz$. The order can be reversed because shifting changes only positions and doubling changes only values.
+
+**Add.** Where copies meet, they represent the same monomial. Add their coefficients just as you collect like terms in algebra. A dot means that this copy contributes nothing at that position.
+
+{{< caltax-demo multiply "The x, y and z copies of A add to the product of A and B" >}}
+
+### Trace one coefficient
+
+With the starting values, $yz$ comes from $6z\cdot 2y$ and $5y\cdot 3z$. Both land in the middle of the base, giving $12+15=27$. Collecting all six positions gives
+
+$$4x^2+13xy+18xz+10y^2+27yz+18z^2.$$
+
+Try changing the 2 in $B$ to zero. Which part of 27 disappears? Only the 12 comes from the $y$ copy, so 15 remains.
+
+## Beyond three copies
+
+A degree-$n$ multiplier has $1+2+\cdots+(n+1)=\binom{n+2}{2}$ positions, counting the rows. Each nonzero entry gives one scaled copy shifted by its monomial. Every degree-$m$ source term gains $n$ powers in total, so the output triangle has degree $m+n$. Try the **Multiplication visualiser** in the [playground](../playground/index.qmd).
+
+::: {.callout-note collapse="true"}
+## Mathematical view · convolution
+
+Write $\alpha$ for a source exponent triple and $\beta$ for a multiplier triple. Fixing $\beta$ gives one copy. Its entry from $\alpha$ has value $A_\alpha B_\beta$ and lands at $\gamma=\alpha+\beta$. Collecting like terms in $P_A P_B$ therefore gives
+
+$$(A\star B)_\gamma=\sum_{\alpha+\beta=\gamma}A_\alpha B_\beta.$$
+
+This is [convolution](../algebra/convolution.qmd). The sum reads off every copy that reaches the selected position.
+:::
+
+## A special case · two scoops
+
+Now use the same triangle twice to form $(x+2y+3z)^2$. Imagine one vanilla variety, two chocolate varieties and three strawberry varieties. Each of six choices for the first scoop can pair with any of six for the second. The triangle groups the 36 ordered choices by flavour.
 
 {{< caltax-demo ice "Two scoops grouped into six flavour pairs" >}}
-
-## Try it
 
 Why do chocolate and strawberry give 12, while two chocolates give only four?
 
 ::: {.callout-tip collapse="true"}
 ## Check your answer
 
-There are six ways to choose chocolate first and strawberry second, plus six in reverse. Two chocolates already give all four ordered pairs in one count of two times two. Reversing them would count those pairs twice.
+There are six ways to choose chocolate first and strawberry second, plus six in reverse. Two chocolates already give all four ordered pairs in one count of two times two.
 :::
-
-## Two ways to make a pair
-
-Call vanilla x, chocolate y and strawberry z. Look at xy. There are two ways to choose vanilla then chocolate, and two more with the scoops reversed. That makes four. With just one variety per flavour, the same position would show two.
 
 {{< caltax-demo square "The square of a three-entry triangle" >}}
 
-## Shift, scale and add
-
-Make three copies. Slide the first to the top, the second towards the left and the third towards the right. Multiply each copy by its corner value. Wherever entries meet, add them. The dots are empty positions.
-
-{{< caltax-demo shift "Three shifted copies add to the six entries of the square" >}}
-
-[Multiply](#shift-scale-and-add) · [Divide](division.qmd) · [Square root](division.qmd#repeated)
-
-Follow the copies into [matrix columns](matrices.qmd).
-
-## Go deeper
-
-[Read the formal chapter and proof](../algebra/convolution.qmd).
+Follow the copies into [matrix columns](matrices.qmd) or explore [division](division.qmd) and [square roots](division.qmd#repeated).
 
 ::: {.callout-note collapse="true"}
 ## Check in Python
 
 ```python
 from caltax import Caltax
-a = Caltax([1,2,3],1)
-assert (a*a)[0,1,1] == 12
+a = Caltax([4, 5, 6], 1)
+b = Caltax([1, 2, 3], 1)
+assert (a * b)[0, 1, 1] == 27
+assert (b * b)[0, 1, 1] == 12
 ```
 :::

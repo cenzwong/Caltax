@@ -12,6 +12,7 @@ import {
   illustration,
   initial,
   shifted,
+  traceProduct,
   differentiate,
   explanation,
 } from "../book/assets/illustrations.mjs";
@@ -99,3 +100,33 @@ assert.equal(
   ),
   "README notation must match the square fixture",
 );
+
+const demo = traceProduct(f.source, f.a);
+assert.deepEqual(demo.result, f.product);
+assert.deepEqual(demo.copies, [
+  [4, 5, 6, null, null, null],
+  [null, 8, null, 10, 12, null],
+  [null, null, 12, null, 15, 18],
+]);
+for (const a of [f.source, f.a, [-1, 0, 4]]) {
+  for (const b of [f.a, [0, -2, 1], [0, 0, 0]]) {
+    const { sources, copies, result } = traceProduct(a, b);
+    for (const [r, value] of result.entries()) {
+      let total = 0;
+      for (const [q, copy] of copies.entries()) {
+        const p = sources[q][r];
+        if (p === null) {
+          assert.equal(copy[r], null);
+          continue;
+        }
+        assert.deepEqual(
+          points(1)[p].map((v, i) => v + points(1)[q][i]),
+          f.coordinates[r],
+        );
+        assert.equal(copy[r], a[p] * b[q]);
+        total += copy[r];
+      }
+      assert.equal(total, value);
+    }
+  }
+}

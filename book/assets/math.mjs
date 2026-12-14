@@ -15,7 +15,7 @@ const rings = {
   "Min-plus": [Infinity, (a, b) => a + b, Math.min, "+", "min"],
   Boolean: [0, (a, b) => Number(Boolean(a && b)), Math.max, "AND", "OR"],
 };
-export function product(a, b, mode = "Standard") {
+export function product(a, b, mode = "Standard", visit) {
   const [zero, mul, add, op, combine] = rings[mode];
   const terms = points(degree(a) + degree(b)).map(() => []);
   const result = terms.map(() => zero);
@@ -26,6 +26,7 @@ export function product(a, b, mode = "Standard") {
       const r = index(t.map((v, i) => v + u[i]));
       matrix[r][q] = a[p];
       const score = mul(a[p], b[q]);
+      visit?.(p, q, r, score);
       result[r] = add(result[r], score);
       terms[r].push("(" + a[p] + " " + op + " " + b[q] + ")");
     }),

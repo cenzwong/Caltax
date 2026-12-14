@@ -1,4 +1,13 @@
-import { points, index, permute, product, solve, dot } from "./math.mjs";
+import {
+  points,
+  index,
+  permute,
+  product,
+  solve,
+  dot,
+  size,
+  degree,
+} from "./math.mjs";
 import {
   renderEquation,
   renderCaltax,
@@ -14,6 +23,7 @@ export const names = [
   "addition",
   "square",
   "shift",
+  "multiply",
   "symmetry",
   "ice",
   "derivative",
@@ -50,6 +60,7 @@ export const pairs = [
 export function initial(kind, f) {
   return {
     a: kind === "square" ? [1, 1, 1] : [...f.a],
+    ...(kind === "multiply" && { a: [...f.source], b: [...f.a] }),
     p: kind === "ice" ? 4 : kind === "addition" ? 0 : 1,
     axis: 0,
     step: 3,
@@ -209,14 +220,23 @@ function allocation(s, f) {
       integer.best,
   );
 }
-export function shifted(a) {
-  const { matrix } = product(a, a);
-  return a.map((factor, q) =>
-    matrix.map((row, p) => (points(2)[p][q] ? row[q] * factor : null)),
-  );
+// Keep zero products distinct from positions outside a translated copy.
+export function traceProduct(a, b) {
+  const count = size(degree(a) + degree(b));
+  const copies = b.map(() => Array(count).fill(null));
+  const sources = b.map(() => Array(count).fill(null));
+  const { result } = product(a, b, "Standard", (p, q, r, score) => {
+    copies[q][r] = score;
+    sources[q][r] = p;
+  });
+  return { result, copies, sources };
 }
+export function shifted(a, b = a) {
+  return traceProduct(a, b).copies;
+}
+export const copyFills = ["#dbeaff", "#c9f3eb", "#f1dfff"];
 function shift(s, theme) {
-  const copies = shifted(s.a);
+  const copies = shifted(s.a, s.b);
   const { matrix } = product(s.a, s.a);
   const parts = [];
   copies.forEach((values, i) => {
@@ -224,9 +244,7 @@ function shift(s, theme) {
     const raw = values.map((x, p) =>
       x === null ? "·" : s.step < 2 ? matrix[p][i] : x,
     );
-    const fills = values.map((x) =>
-      x === null ? null : ["#dbeaff", "#c9f3eb", "#f1dfff"][i],
-    );
+    const fills = values.map((x) => (x === null ? null : copyFills[i]));
     parts.push(
       tri(s.step === 0 ? s.a : raw, {
         fills: s.step === 0 ? Array(3).fill(fills.find(Boolean)) : fills,
@@ -243,7 +261,7 @@ export function differentiate(v, axis) {
 }
 export function illustration(kind, s, f, interactive = false) {
   const { a, p, n, axis } = s;
-  const { result, matrix } = product(a, a);
+  const { result, matrix } = product(a, s.b ?? a);
   const theme = interactive ? "auto" : "light";
   const eq = (...parts) =>
     renderEquation(parts, { theme, wrap: interactive && s.narrow });
@@ -264,10 +282,13 @@ export function illustration(kind, s, f, interactive = false) {
         op("="),
         tri(result, { labels: "monomial", ...pick }),
       );
+    case "multiply":
     case "shift": {
       const copies = shift(s, theme);
       if (interactive || s.step !== 3) return copies;
-      const sum = renderCaltax(rowsOf(result), { labels: "monomial" });
+      const sum = renderCaltax(rowsOf(result), {
+        labels: "monomial",
+      });
       const width = Number(copies.match(/width="(\d+)"/)[1]);
       const sumWidth = Number(sum.match(/width="(\d+)"/)[1]);
       return frame(
@@ -455,6 +476,8 @@ export function explanation(kind, s, f) {
         ". Teal marks other feasible choices."
       );
     }
+    case "multiply":
+      return "Scale A by each entry of B and add like terms.";
     case "shift":
       return [
         "Start with three copies of the same triangle.",

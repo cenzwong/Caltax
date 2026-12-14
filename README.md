@@ -36,6 +36,8 @@ assert (a.multiplication_matrix(1) @ a.to_vector()).tolist() == [1, 4, 6, 4, 12,
 
 ## Architecture and decisions
 
+The [multiplication lesson](book/visual-guide/multiplication.qmd) starts with different operands to separate the source from the scaling factors. The optional visitor in `product` records each source, multiplier, destination and score for the diagram. Run `node tests/multiplication.cjs` using the same browser setup as the peeling test below.
+
 - `book/` holds nine visual lessons and 21 formal chapters from coordinates through polynomial algebra, symmetry, sparse linearisation, optimisation, tropical programming, applications and open questions. Quarto provides search, navigation, MathJax and Typst. Static SVG and JavaScript modules share calculations across the demos. Observable JS supplies a reactive storage calculation. No application server or JavaScript package installation is required.
 - `src/caltax/` separates packed NumPy storage from Python pair enumeration, SciPy CSR operators, HiGHS optimisation and SymPy verification. At degree n use i+j+k=n, row j+k, column k and address row(row+1)/2+k. See [API limitations](book/reference/index.qmd) for overflow, symbolic conversion and solver precision.
 - `tests/` exercises algebraic properties, symbolic examples, book code and [shared fixtures](book/assets/cases.json). `examples/` contains executable examples. `research/` records claims and review state. `benchmarks/` generates raw results and charts using the [experiment protocol](research/experiments/README.md). `formal/` describes future work. Tests are not general proofs.

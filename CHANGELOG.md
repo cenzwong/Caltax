@@ -1,5 +1,9 @@
 # Changes
 
+## Unreleased — multiplication lesson
+
+Introduced distribution with two editable operands, a linked square preset and stepwise SVG copies. Readers can trace any coefficient to its inputs. Shared examples cover both products. Independent review is pending.
+
 ## Unreleased — inverse operations
 
 Added rational peeling, reduced remainders, serialisable traces, exact square roots, SymPy factorisation and numerical least squares. Rational polynomial imports now preserve fractions. Added a visual lesson, formal chapter, API examples, client-side experiments, shared fixtures, Chromium checks, research questions and a reproducible division pilot. Packed addresses and degree checks are unchanged. Independent review is pending.

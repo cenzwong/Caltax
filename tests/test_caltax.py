@@ -16,6 +16,20 @@ f = json.loads(Path("book/assets/cases.json").read_text())
 a = C.from_rows([[1], [2, 3]])
 
 
+def test_visual_products():
+    x, y, z = sp.symbols("x y z")
+    for left, key in [(f["source"], "product"), (f["a"], "square")]:
+        poly = sp.Poly(
+            sum(v * t for v, t in zip(left, (x, y, z), strict=True))
+            * (x + 2 * y + 3 * z),
+            x,
+            y,
+            z,
+        )
+        assert [poly.coeff_monomial(tuple(t)) for t in f["coordinates"]] == f[key]
+        assert (C(left, 1) * a).to_vector().tolist() == f[key]
+
+
 def test_canonical():
     assert a.to_vector().tolist() == f["a"]
     assert [list(t) for t in points(2)] == f["coordinates"]
