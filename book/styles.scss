@@ -365,8 +365,18 @@ body.quarto-dark .navbar {
   fill: currentColor;
   opacity: 1;
 }
-body.quarto-dark .navbar-toggler-icon {
-  filter: invert(1);
+.navbar .navbar-toggler-icon {
+  background-image: none;
+  color: var(--ink);
+  width: 1.15em;
+  height: .85em;
+  border-block: 2px solid currentColor;
+  display: inline-grid;
+  align-items: center;
+}
+.navbar .navbar-toggler-icon::before {
+  content: "";
+  border-top: 2px solid currentColor;
 }
 .routes h3 {
   min-height: 0;
